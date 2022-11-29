@@ -21,8 +21,7 @@
 二进制下有多少位数参加运算，模就是在1的后面加上多少个0\
 负数的补码等于模减去该数的绝对值\
 八位二进制只能表示0到127和-0到-127。-0用作-128的补码\
-![补码把+0和-0统一成一个](https://user-images.githubusercontent.com/46298170/204432834-afa476a2-fbc1-4a34-9083-4c002310b9c6.png)
-<img src="https://user-images.githubusercontent.com/46298170/204432834-afa476a2-fbc1-4a34-9083-4c002310b9c6.png" width="50%" height="50%"/>
+<img src="https://user-images.githubusercontent.com/46298170/204432834-afa476a2-fbc1-4a34-9083-4c002310b9c6.png" width="70%" height="70%"/>
 
 ### 运算符表达式
 数值在 -128 至 127 之间时会直接使用缓存中的对象，整型包装类对象之间比较用Objects.equals\
