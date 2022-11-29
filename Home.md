@@ -45,7 +45,7 @@ extends的根本原因是因为要复用，implements的根本原因是需要定
 子类拥有父类非 private 的属性和方法  \
 子类定义equals要先调用父类的equals，定义hashCode要加上super.hashCode()  \
 JVM加载一个类会给这个类创建一个instanceKlass保存在元空间，使用new创建一个实例会创建一个instanceOopDesc  \
-<img src="https://user-images.githubusercontent.com/46298170/204470382-97268026-c3d6-49de-8660-05dd1d584f9c.png" width="70%" height="70%"/>
+<img src="https://user-images.githubusercontent.com/46298170/204470382-97268026-c3d6-49de-8660-05dd1d584f9c.png" width="70%" height="70%"/>  \
 成员内部类的实例总有一个隐式引用指向创建它的外部类实例(编译器修改内部类构造器传入this引用) OuterClass.this  \
 成员内部类不能定义静态域和静态方法，因为外部类没有实例化成员内部类没有被加载，可以定义final常量  \
 定义在实例方法中的局部内部类可以访问外部类的所有变量和方法，定义在静态方法中的局部内部类只能访问外部类的静态变量和静态方法  \
