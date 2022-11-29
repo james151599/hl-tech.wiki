@@ -25,7 +25,7 @@ switch支持基本数值，包装数值，枚举，字符串  \
 在循环和多个表达式中 + 拼接语句会频繁创建StringBuilder，而StringBuilder的toString()方法是返回new String新的字符串对象  \
 在单个表达式中可以用 + 拼接语句编译器会做优化  \
 Class var = null; var instanceof Class == false  \
-字符串底层是char[]有长度限制：常量池中不能超过65535，javac执行过程中控制了最大值为65534，运行期长度不能超过int的范围  \
+字符串底层是char[]有长度限制：常量池中不能超过65535，javac执行过程中控制了最大值为65534，运行期长度不能超过int的范围
 
 ### 类接口
 一个对象变量可以指示多种实际类型的现象称为多态，在运行时能够自动选择调用哪个方法的现象称为动态绑定  \
@@ -51,7 +51,7 @@ JVM加载一个类会给这个类创建一个instanceKlass保存在元空间，�
 定义在实例方法中的局部内部类可以访问外部类的所有变量和方法，定义在静态方法中的局部内部类只能访问外部类的静态变量和静态方法  \
 静态内部类可以有静态域和静态方法，能访问外部类所有的静态内容，不可以访问外部类的非静态内容  \
 匿名内部类访问的局部变量必须是final保障变量值的一致性，局部变量在方法执行结束后就被销毁，final局部变量通过匿名内部类的构造器传入作为其成员变量  \
-"双花括号初始化": new ArrayList<String>(){{add("aaa");add("bbb");}}; 内层括号里是一个构造块，匿名类扩展了原ArrayList  \
+"双花括号初始化": new ArrayList<String>(){{add("aaa");add("bbb");}}; 内层括号里是一个构造块，匿名类扩展了原ArrayList
 
 ### 散列码equals
 散列码是一个整数用来确定对象在散列表中的索引位置，散列表存储的是键值对  \
@@ -59,9 +59,9 @@ JVM加载一个类会给这个类创建一个instanceKlass保存在元空间，�
 HashSet先比较hashCode再调用equals方法来提高速度  \
 identityHashCode返回对象物理内存地址产生的hash值，不管是否重写了hashCode方法  \
 重写equals方法时必须重写hashcode，保证equals方法相等hashcode也相等  \
-hash冲突是指两个对象的hashCode相等但equals不相等  \
+hash冲突是指两个对象的hashCode相等但equals不相等
 
 ### 数组集合
 Arrays.copyOf拷贝数组，增加数组的大小  \
 数组的公共clone方法创建一个新的数组，是浅拷贝  \
-集合的 toArray(T[] array) 传入的是类型相同长度为0的空数组性能最好 list.toArray(new String[0]);  \
+集合的 toArray(T[] array) 传入的是类型相同长度为0的空数组性能最好 list.toArray(new String[0]);
