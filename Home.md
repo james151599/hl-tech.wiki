@@ -1,7 +1,7 @@
 # 基础知识
 1. [原码反码补码](#原码反码补码)
 2. [运算符表达式](#运算符表达式)
-
+3. [类对象](#类对象)
 
 
 
@@ -27,3 +27,15 @@
 数值在 -128 至 127 之间时会直接使用缓存中的对象，整型包装类对象之间比较用Objects.equals\
 自动装箱都是通过包装类的valueOf()方法实现，自动拆箱都是通过包装类对象的xxxValue()实现\
 BigDecimal(double val)也会丢失精度，金额运算使用BigDecimal.valueOf(val)\
+&&比||优先级高\
+finally不能修改try保存的变量的值和引用，但能改变引用对象的属性值\
+switch支持基本数值，包装数值，枚举，字符串\
+在循环和多个表达式中 + 拼接语句会频繁创建StringBuilder，而StringBuilder的toString()方法是返回new String新的字符串对象\
+在单个表达式中可以用 + 拼接语句编译器会做优化\
+Class var = null; var instanceof Class == false\
+字符串底层是char[]有长度限制：常量池中不能超过65535，javac执行过程中控制了最大值为65534，运行期长度不能超过int的范围\
+
+### 类对象
+Arrays.copyOf拷贝数组，增加数组的大小\
+数组的公共clone方法创建一个新的数组，是浅拷贝\
+集合的 toArray(T[] array) 传入的是类型相同长度为0的空数组性能最好 list.toArray(new String[0]);\
