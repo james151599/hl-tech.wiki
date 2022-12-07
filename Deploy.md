@@ -11,9 +11,10 @@ del /f/s/q bin\configIP.txt  \
 jar cvfm agentServer.jar MANIFEST.MF -C bin/ .  \
 ::更新现有的归档文件，但jar in jar不能被识别到  \
 jar uvf agentServer.jar -C lib/ .  \
-move /y agentServer.jar agentServerDir
+move /y agentServer.jar agentServerDir  \
+if not exist %cd%/test.txt echo "not exist"
 
-进入目录，调用程序传参数\
+进入目录，调用程序传参数  \
 cmd /c cd C:/Program Files (x86)/Nuctech/SQCSWorkStation && Nuctech.Client.SQCS.CQWorkStation.exe argument
 
 start jre/bin/java -jar -Djava.library.path=/home/watchlib -Dprofiles.active="test" agentServer.jar
