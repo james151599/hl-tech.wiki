@@ -71,7 +71,7 @@ git commit -m 'first commit'  \
 git add forgotten_file 开始跟踪新文件，或者把已跟踪的文件放到暂存区  \
 git commit --amend 第二次提交将代替第一次提交的结果（第一次提交后没有push才行）
 
-git tag -a V1.0.0_20220310 -m "my tag"  \
+git tag -a V1.0.0_20220310 -m "my tag" 创建一个附注标签  \
 git push origin V1.0.0_20220310  \
 git push origin --delete V1.0.0_20220310  \
 git checkout -b new_branch V1.0.0_20220310 基于tag创建一个新分支进行修改
