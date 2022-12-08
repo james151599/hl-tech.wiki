@@ -6,6 +6,9 @@
 ### 网络配置
 firewall-cmd --permanent --zone=public --add-port=22/tcp  \
 firewall-cmd --permanent --zone=public --add-port=80/tcp  \
+firewall-cmd --permanent --zone=public --add-service=ftp  \
+firewall-cmd --permanent --zone=public --add-port=20/tcp  \
+firewall-cmd --permanent --zone=public --add-port=21/tcp  \
 service firewalld restart  \
 firewall-cmd --list-all  \
 ssh root@localhost -p 22 测试本机访问  \
