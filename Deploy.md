@@ -1,6 +1,21 @@
 # 部署相关
-1. [打包和运行jar](#打包和运行jar)
-2. [Git命令](#Git命令)
+1. [网络配置](#网络配置)
+2. [打包和运行jar](#打包和运行jar)
+3. [Git命令](#Git命令)
+
+### 网络配置
+firewall-cmd --permanent --zone=public --add-port=22/tcp  \
+firewall-cmd --permanent --zone=public --add-port=80/tcp  \
+service firewalld restart  \
+firewall-cmd --list-all  \
+ssh root@localhost -p 22 测试本机访问  \
+netstat -tunlp|grep 21
+
+两台linux传送文件  \
+ssh-keygen -b 1024 -t rsa  \
+将公钥证书id_rsa.pub复制到对方服务器/root/.ssh下改名为authorized_keys  \
+如果有多台计算机需要与对方服务器进行传输，则只需将id_rsa.pub中的内容复制到authorized_keys文件中即可  \
+scp -P12202  test.txt lasa@192.168.17.201:/data/ls-test
 
 ### 打包和运行jar
 rmdir /s/q agentServerDir  \
