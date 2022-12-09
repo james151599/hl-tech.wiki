@@ -38,6 +38,8 @@ cmd /c cd C:/Program Files (x86)/Nuctech/SQCSWorkStation && Nuctech.Client.SQCS.
 
 start jre/bin/java -jar -Djava.library.path=/home/watchlib -Dprofiles.active="test" agentServer.jar
 
+nohup java -jar -Djava.library.path=/home/watchlib lasa_send-0.0.1-SNAPSHOT.jar &
+
 `Process p = Runtime.getRuntime().exec(new String[] {"/bin/bash", "-c", "chown " + ftpUser + ":" + ftpUser + " " + path});`  \
 `p.waitFor();`
 
