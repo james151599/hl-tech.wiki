@@ -38,6 +38,8 @@ cmd /c cd C:/Program Files (x86)/Nuctech/SQCSWorkStation && Nuctech.Client.SQCS.
 
 start jre/bin/java -jar -Djava.library.path=/home/watchlib -Dprofiles.active="test" agentServer.jar
 
+`Process p = Runtime.getRuntime().exec(new String[] {"/bin/bash", "-c", "chown " + ftpUser + ":" + ftpUser + " " + path});`
+
 ### Git命令
 清理残留  \
 prune loose object耗时间的解决办法：  \
