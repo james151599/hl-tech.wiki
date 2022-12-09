@@ -15,9 +15,10 @@ ssh root@localhost -p 22 测试本机访问  \
 netstat -tunlp|grep 21
 
 两台linux传送文件  \
-ssh-keygen -b 1024 -t rsa  \
+本机/root/.ssh下执行ssh-keygen -b 1024 -t rsa  \
 将公钥证书id_rsa.pub复制到对方服务器/root/.ssh下改名为authorized_keys  \
 如果有多台计算机需要与对方服务器进行传输，则只需将id_rsa.pub中的内容复制到authorized_keys文件中即可  \
+cat id_rsa.pub >> authorized_keys  \
 scp -P12202  test.txt lasa@192.168.17.201:/data/ls-test
 
 ### 打包和运行jar
