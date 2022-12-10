@@ -130,10 +130,10 @@ https://hub.docker.com/_/mysql<br>
 docker pull mysql<br>
 先普通启动容器，把/etc/mysql下的配置文件全部拷贝到/var/hl_backup/mysql/conf下<br>
 
-docker run -d -p 3306:3306 --privileged=true --name=mysql \<br>
--v /var/hl_backup/mysql/log:/var/log \<br>
--v /var/hl_backup/mysql/data:/var/lib/mysql \<br>
--v /var/hl_backup/mysql/conf:/etc/mysql \<br>
+docker run -d -p 3306:3306 --privileged=true --name=mysql \\<br>
+-v /var/hl_backup/mysql/log:/var/log \\<br>
+-v /var/hl_backup/mysql/data:/var/lib/mysql \\<br>
+-v /var/hl_backup/mysql/conf:/etc/mysql \\<br>
 -e MYSQL_ROOT_PASSWORD=root 镜像ID
 
 docker cp /usr/share/zoneinfo/Asia/Shanghai 容器ID:/etc/localtime 同步时间
