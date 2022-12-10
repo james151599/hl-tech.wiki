@@ -151,3 +151,26 @@ create user 'hanliang'@'%' identified by 'hanliang';<br>
 grant all privileges on *.* to 'hanliang'@'%' with grant option;<br>
 flush privileges;<br>
 删除添加的skip-grant-tables后重启容器
+
+**my.cnf**<br>
+>[client]<br>
+>default-character-set=utf8<br>
+>[mysql]<br>
+>default-character-set=utf8
+>
+>[mysqld]<br>
+>init_connect='SET collation_connection = utf8_unicode_ci'<br>
+>init_connect='SET NAMES utf8'<br>
+>character-set-server=utf8<br>
+>collation-server=utf8_unicode_civ<br>
+>skip-character-set-client-handshake
+>
+>pid-file        = /var/run/mysqld/mysqld.pid<br>
+>socket          = /var/run/mysqld/mysqld.sock<br>
+>datadir         = /var/lib/mysql<br>
+>secure-file-priv= NULL
+>
+>default_authentication_plugin=mysql_native_password<br>
+>\# Custom config should go here<br>
+>!includedir /etc/mysql/conf.d/
+
