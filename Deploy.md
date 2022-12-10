@@ -2,6 +2,7 @@
 1. [网络配置](#网络配置)
 2. [打包和运行jar](#打包和运行jar)
 3. [Git命令](#Git命令)
+4. [mysql, redis, mq安装](#mysql, redis, mq安装)
 
 ### 网络配置
 firewall-cmd --permanent --zone=public --add-port=22/tcp  \
@@ -123,3 +124,30 @@ git push
 变基的分支提交历史是一条直线没有分叉，实际的开发工作是并行的看上去就像是串行的  \
 rebase是将一系列提交按照原有次序依次应用到另一分支上，而merge是把最终结果合在一起  \
 只对尚未推送或还没有分享给别人的本地修改执行变基操作，从不对已提交并已推送至别处的代码执行变基操作
+
+### mysql, redis, mq安装
+https://hub.docker.com/_/mysql<br>
+docker pull mysql<br>
+先普通启动容器，把/etc/mysql下的配置文件全部拷贝到/var/hl_backup/mysql/conf下<br>
+
+docker run -d -p 3306:3306 --privileged=true --name=mysql \<br>
+-v /var/hl_backup/mysql/log:/var/log \<br>
+-v /var/hl_backup/mysql/data:/var/lib/mysql \<br>
+-v /var/hl_backup/mysql/conf:/etc/mysql \<br>
+-e MYSQL_ROOT_PASSWORD=root 镜像ID
+
+docker cp /usr/share/zoneinfo/Asia/Shanghai 容器ID:/etc/localtime 同步时间
+
+修改/etc/mysql/my.cnf<br>
+修改/etc/mysql/conf.d/docker.cnf文件，添加新行skip-grant-tables后重启容器<br>
+mysql -uroot -p 登录进去<br>
+use mysql;<br>
+select user,host,plugin,authentication_string from user;<br>
+update mysql.user set authentication_string = '' where user='root';<br>
+flush privileges;<br>
+alter user 'root'@'localhost' identified by 'root';<br>
+创建新用户设置权限<br>
+create user 'hanliang'@'%' identified by 'hanliang';<br>
+grant all privileges on *.* to 'hanliang'@'%' with grant option;<br>
+flush privileges;<br>
+删除添加的skip-grant-tables后重启容器
