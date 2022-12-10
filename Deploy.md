@@ -174,3 +174,27 @@ flush privileges;<br>
 >\# Custom config should go here<br>
 >!includedir /etc/mysql/conf.d/
 
+https://hub.docker.com/_/redis<br>
+docker pull redis<br>
+https://redis.io/docs/manual/config/<br>
+下载对应版本的redis.conf放到/var/hl_backup/redis/conf下
+
+docker run -d -p 6379:6379 --privileged=true --name=redis \\<br>
+-v /var/hl_backup/redis/conf:/usr/local/etc/redis \\<br>
+-v /var/hl_backup/redis/data:/data \\<br>
+镜像ID redis-server /usr/local/etc/redis/redis.conf
+
+https://hub.docker.com/_/rabbitmq<br>
+docker pull rabbitmq<br>
+https://www.rabbitmq.com/configure.html#configuration-files<br>
+把rabbitmq.conf放到/etc/rabbitmq下
+
+docker run -d -p 5672:5672 -p 15672:15672 --name rabbitmq \\<br>
+-v /var/hl_backup/rabbitmq/conf:/etc/rabbitmq \\<br>
+镜像ID
+
+rabbitmq-plugins enable rabbitmq_management
+
+rabbitmqctl add_user admin admin<br>
+rabbitmqctl set_user_tags admin administrator<br>
+rabbitmqctl set_permissions -p / admin ".\*" ".\*" ".\*"
