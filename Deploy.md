@@ -2,7 +2,7 @@
 1. [网络配置](#网络配置)
 2. [打包和运行jar](#打包和运行jar)
 3. [Git命令](#Git命令)
-4. [mysql, redis, mq安装](#mysql, redis, mq安装)
+4. [mysql-redis-mq安装](#mysql-redis-mq安装)
 
 ### 网络配置
 firewall-cmd --permanent --zone=public --add-port=22/tcp<br>
@@ -125,7 +125,7 @@ git push
 rebase是将一系列提交按照原有次序依次应用到另一分支上，而merge是把最终结果合在一起<br>
 只对尚未推送或还没有分享给别人的本地修改执行变基操作，从不对已提交并已推送至别处的代码执行变基操作
 
-### mysql, redis, mq安装
+### mysql-redis-mq安装
 https://hub.docker.com/_/mysql<br>
 docker pull mysql<br>
 先普通启动容器，把/etc/mysql下的配置文件全部拷贝到/var/hl_backup/mysql/conf下<br>
