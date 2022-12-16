@@ -13,7 +13,7 @@ firewall-cmd --permanent --zone=public --add-port=21/tcp<br>
 service firewalld restart<br>
 firewall-cmd --list-all<br>
 ssh root@localhost -p 22 测试本机访问<br>
-netstat -tunlp|grep 21
+netstat -nlpt 查看服务端口
 
 两台linux传送文件<br>
 本机/root/.ssh下执行ssh-keygen -t ed25519或ssh-keygen -t rsa -b 4096<br>
