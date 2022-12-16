@@ -2,7 +2,9 @@
 1. [网络配置](#网络配置)
 2. [打包和运行jar](#打包和运行jar)
 3. [Git命令](#Git命令)
-4. [mysql-redis-mq安装](#mysql-redis-mq安装)
+4. [linux命令](#linux命令)
+5. [docker基础](#docker基础)
+6. [mysql-redis-mq安装](#mysql-redis-mq安装)
 
 ### 网络配置
 firewall-cmd --permanent --zone=public --add-port=22/tcp<br>
@@ -198,3 +200,125 @@ rabbitmq-plugins enable rabbitmq_management
 rabbitmqctl add_user admin admin<br>
 rabbitmqctl set_user_tags admin administrator<br>
 rabbitmqctl set_permissions -p / admin ".\*" ".\*" ".\*"
+
+### docker基础
+docker把源代码和运行环境和配置等组件打包成镜像，哪里运行都一样<br>
+镜像是只读模板类似java类，容器是镜像的可运行实例类似java实例<br>
+容器只包含应用需要的最小linux系统环境<br>
+通过端口先找到docker容器再操作里面的应用程序
+
+
+安装所需的软件包和仓库<br>
+yum install -y yum-utils
+
+添加软件源(建议用国内源)<br>
+yum-config-manager \\<br>
+--add-repo \\<br>
+http://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo
+
+重建索引<br>
+yum makecache fast
+
+安装Docker Engine<br>
+yum install docker-ce docker-ce-cli containerd.io
+
+启动Docker<br>
+systemctl enable docker<br>
+systemctl start docker<br>
+service docker start<br>
+测试<br>
+docker version
+
+到阿里云的[容器镜像服务 ACR]，点击[管理控制台]，再到[镜像加速器]
+
+获取镜像，以latest作为默认标签<br>
+docker pull 仓库名[:标签名]<br>
+镜像是多层存储结构，下载也是一层层的去下载并给出了每一层的ID的前12位
+
+列出镜像，一个镜像可以对应多个标签但只有唯一的ID<br>
+docker images [-f]过滤器参数
+
+设置镜像标签<br>
+docker tag ID newtagname
+
+查看镜像，容器，数据卷所占用的空间<br>
+docker system df
+
+删除虚悬镜像(dangling image仓库名和标签都是none)<br>
+docker image prune
+
+删除镜像<br>
+docker rmi ID或仓库名<br>
+注意：先要取消镜像的所有标签并且没有别的镜像依赖也没有容器依赖(即使容器没有运行)<br>
+docker rmi -f $(docker images -qf before=hello-world:latest)
+
+在当前目录导出导入镜像<br>
+docker save -o 文件名.tar 仓库名<br>
+docker load --input 文件名.tar
+
+运行一个容器<br>
+-i 交互式 -t 终端 -d 后台运行容器 -p 指定端口映射 --name 自定义容器名字<br>
+docker run -it --name=my_ubuntu ubuntu /bin/bash
+
+查看版本<br>
+cat /etc/os-release<br>
+退出容器并停止容器<br>
+exit
+
+查看容器信息，包含已退出的<br>
+docker ps -a
+
+ctrl+p+q 退出容器但不停止容器
+
+启动已停止的容器，重启容器，停止容器<br>
+docker start/restart/stop ID
+
+docker rm [-f]强制 ID<br>
+删除停止的容器<br>
+docker container prune
+
+运行守护式容器，必须有一个前台进程不然会自动退出，默认不会进入容器<br>
+docker run -d redis
+
+跟踪日志输出<br>
+docker logs -f ID或名字<br>
+列出最新200条容器日志<br>
+docker logs --tail=200 ID或名字
+
+进入后台运行的容器<br>
+docker exec -it ID /bin/bash   // 用exit不会导致容器的停止，attach进入则会
+
+从容器到主机，从主机到容器，拷贝文件<br>
+docker cp ID:容器内路径 主机路径<br>
+docker cp 主机路径 ID:容器内路径<br>
+特殊符号需要转义<br>
+docker cp CorsConfig\$1.class c9b2:/usr/local/tomcat/webapps/sqc-sys/WEB-INF/classes/com/swcares/sqc/config
+
+在当前目录导出导入容器<br>
+docker export ID > 文件名.tar<br>
+cat 文件名.tar | docker import - hanliang/ubuntu:7.7
+
+给hanliang/ubuntu7.7添加vim功能后提交成为一个新的镜像<br>
+-m 提交信息 -a 作者<br>
+docker commit是黑箱操作，添加新的修改后的层，多次修改会使镜像臃肿<br>
+进入容器执行：apt-get update，apt-get -y install vim<br>
+docker commit -m="new hanliang/ubuntu image" -a="HL" ID hanliang/ubuntu:7.7.7
+
+容器数据卷用来数据持久化，把容器内的数据保存到主机的硬盘，实现数据互通<br>
+docker run -it --privileged=true -v /主机磁盘路径:/容器内的目录 仓库名 /bin/bash<br>
+docker run -it --privileged=true -v /tmp/host_data:/tmp/docker_data --name=first hanliang/ubuntu:7.7.7 /bin/bash<br>
+docker inspect ID 查看挂载"Mounts": [
+
+创建数据卷关联到容器内的目录<br>
+docker volume create todo-db<br>
+docker run -d -v todo-db:/etc/todos getting-started
+
+查看数据卷信息<br>
+docker volume inspect todo-db
+
+继承容器数据卷，实现复用<br>
+docker run -it --privileged=true --volumes-from first --name=second hanliang/ubuntu:7.7.7 /bin/bash
+
+同步宿主机的日期时间<br>
+docker cp -L /usr/share/zoneinfo/Asia/Shanghai 容器ID:/etc/localtime<br>
+执行date查看修改
