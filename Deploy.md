@@ -127,80 +127,6 @@ git push
 rebase是将一系列提交按照原有次序依次应用到另一分支上，而merge是把最终结果合在一起<br>
 只对尚未推送或还没有分享给别人的本地修改执行变基操作，从不对已提交并已推送至别处的代码执行变基操作
 
-### mysql-redis-mq安装
-https://hub.docker.com/_/mysql<br>
-docker pull mysql<br>
-先普通启动容器，把/etc/mysql下的配置文件全部拷贝到/var/hl_backup/mysql/conf下<br>
-
-docker run -d -p 3306:3306 --privileged=true --name=mysql \\<br>
--v /var/hl_backup/mysql/log:/var/log \\<br>
--v /var/hl_backup/mysql/data:/var/lib/mysql \\<br>
--v /var/hl_backup/mysql/conf:/etc/mysql \\<br>
--e MYSQL_ROOT_PASSWORD=root 镜像ID
-
-docker cp /usr/share/zoneinfo/Asia/Shanghai 容器ID:/etc/localtime 同步时间
-
-修改/etc/mysql/my.cnf<br>
-修改/etc/mysql/conf.d/docker.cnf文件，添加新行skip-grant-tables后重启容器<br>
-mysql -uroot -p 登录进去<br>
-use mysql;<br>
-select user,host,plugin,authentication_string from user;<br>
-update mysql.user set authentication_string = '' where user='root';<br>
-flush privileges;<br>
-alter user 'root'@'localhost' identified by 'root';<br>
-创建新用户设置权限<br>
-create user 'hanliang'@'%' identified by 'hanliang';<br>
-grant all privileges on *.* to 'hanliang'@'%' with grant option;<br>
-flush privileges;<br>
-删除添加的skip-grant-tables后重启容器
-
-**my.cnf**<br>
->[client]<br>
->default-character-set=utf8<br>
->[mysql]<br>
->default-character-set=utf8
->
->[mysqld]<br>
->init_connect='SET collation_connection = utf8_unicode_ci'<br>
->init_connect='SET NAMES utf8'<br>
->character-set-server=utf8<br>
->collation-server=utf8_unicode_civ<br>
->skip-character-set-client-handshake
->
->pid-file        = /var/run/mysqld/mysqld.pid<br>
->socket          = /var/run/mysqld/mysqld.sock<br>
->datadir         = /var/lib/mysql<br>
->secure-file-priv= NULL
->
->default_authentication_plugin=mysql_native_password<br>
->\# Custom config should go here<br>
->!includedir /etc/mysql/conf.d/
-
-https://hub.docker.com/_/redis<br>
-docker pull redis<br>
-https://redis.io/docs/manual/config/<br>
-下载对应版本的redis.conf放到/var/hl_backup/redis/conf下
-
-docker run -d -p 6379:6379 --privileged=true --name=redis \\<br>
--v /var/hl_backup/redis/conf:/usr/local/etc/redis \\<br>
--v /var/hl_backup/redis/data:/data \\<br>
-镜像ID redis-server /usr/local/etc/redis/redis.conf
-
-https://hub.docker.com/_/rabbitmq<br>
-docker pull rabbitmq<br>
-https://www.rabbitmq.com/configure.html#configuration-files<br>
-把rabbitmq.conf放到/etc/rabbitmq下
-
-docker run -d -p 5672:5672 -p 15672:15672 --name rabbitmq \\<br>
--v /var/hl_backup/rabbitmq/conf:/etc/rabbitmq \\<br>
-镜像ID
-
-rabbitmq-plugins enable rabbitmq_management
-
-rabbitmqctl add_user admin admin<br>
-rabbitmqctl set_user_tags admin administrator<br>
-rabbitmqctl set_permissions -p / admin ".\*" ".\*" ".\*"
-
 ### docker基础
 docker把源代码和运行环境和配置等组件打包成镜像，哪里运行都一样<br>
 镜像是只读模板类似java类，容器是镜像的可运行实例类似java实例<br>
@@ -322,3 +248,77 @@ docker run -it --privileged=true --volumes-from first --name=second hanliang/ubu
 同步宿主机的日期时间<br>
 docker cp -L /usr/share/zoneinfo/Asia/Shanghai 容器ID:/etc/localtime<br>
 执行date查看修改
+
+### mysql-redis-mq安装
+https://hub.docker.com/_/mysql<br>
+docker pull mysql<br>
+先普通启动容器，把/etc/mysql下的配置文件全部拷贝到/var/hl_backup/mysql/conf下<br>
+
+docker run -d -p 3306:3306 --privileged=true --name=mysql \\<br>
+-v /var/hl_backup/mysql/log:/var/log \\<br>
+-v /var/hl_backup/mysql/data:/var/lib/mysql \\<br>
+-v /var/hl_backup/mysql/conf:/etc/mysql \\<br>
+-e MYSQL_ROOT_PASSWORD=root 镜像ID
+
+docker cp /usr/share/zoneinfo/Asia/Shanghai 容器ID:/etc/localtime 同步时间
+
+修改/etc/mysql/my.cnf<br>
+修改/etc/mysql/conf.d/docker.cnf文件，添加新行skip-grant-tables后重启容器<br>
+mysql -uroot -p 登录进去<br>
+use mysql;<br>
+select user,host,plugin,authentication_string from user;<br>
+update mysql.user set authentication_string = '' where user='root';<br>
+flush privileges;<br>
+alter user 'root'@'localhost' identified by 'root';<br>
+创建新用户设置权限<br>
+create user 'hanliang'@'%' identified by 'hanliang';<br>
+grant all privileges on *.* to 'hanliang'@'%' with grant option;<br>
+flush privileges;<br>
+删除添加的skip-grant-tables后重启容器
+
+**my.cnf**<br>
+>[client]<br>
+>default-character-set=utf8<br>
+>[mysql]<br>
+>default-character-set=utf8
+>
+>[mysqld]<br>
+>init_connect='SET collation_connection = utf8_unicode_ci'<br>
+>init_connect='SET NAMES utf8'<br>
+>character-set-server=utf8<br>
+>collation-server=utf8_unicode_civ<br>
+>skip-character-set-client-handshake
+>
+>pid-file        = /var/run/mysqld/mysqld.pid<br>
+>socket          = /var/run/mysqld/mysqld.sock<br>
+>datadir         = /var/lib/mysql<br>
+>secure-file-priv= NULL
+>
+>default_authentication_plugin=mysql_native_password<br>
+>\# Custom config should go here<br>
+>!includedir /etc/mysql/conf.d/
+
+https://hub.docker.com/_/redis<br>
+docker pull redis<br>
+https://redis.io/docs/manual/config/<br>
+下载对应版本的redis.conf放到/var/hl_backup/redis/conf下
+
+docker run -d -p 6379:6379 --privileged=true --name=redis \\<br>
+-v /var/hl_backup/redis/conf:/usr/local/etc/redis \\<br>
+-v /var/hl_backup/redis/data:/data \\<br>
+镜像ID redis-server /usr/local/etc/redis/redis.conf
+
+https://hub.docker.com/_/rabbitmq<br>
+docker pull rabbitmq<br>
+https://www.rabbitmq.com/configure.html#configuration-files<br>
+把rabbitmq.conf放到/etc/rabbitmq下
+
+docker run -d -p 5672:5672 -p 15672:15672 --name rabbitmq \\<br>
+-v /var/hl_backup/rabbitmq/conf:/etc/rabbitmq \\<br>
+镜像ID
+
+rabbitmq-plugins enable rabbitmq_management
+
+rabbitmqctl add_user admin admin<br>
+rabbitmqctl set_user_tags admin administrator<br>
+rabbitmqctl set_permissions -p / admin ".\*" ".\*" ".\*"
