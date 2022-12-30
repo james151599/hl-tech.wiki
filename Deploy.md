@@ -173,7 +173,7 @@ docker tag ID newtagname
 查看镜像，容器，数据卷所占用的空间<br>
 docker system df
 
-删除虚悬镜像(dangling image仓库名和标签都是none)<br>
+删除虚悬镜像(dangling image仓库名和标签名都是none)<br>
 docker image prune
 
 删除镜像<br>
@@ -187,9 +187,8 @@ docker load --input 文件名.tar
 
 运行一个容器<br>
 -i 交互式 -t 终端 -d 后台运行容器 -p 指定端口映射 --name 自定义容器名字<br>
-docker run -it --name=my_ubuntu ubuntu /bin/bash
-
-查看版本<br>
+docker run -it --name=my_ubuntu ubuntu /bin/bash<br>
+查看操作系统版本<br>
 cat /etc/os-release<br>
 退出容器并停止容器<br>
 exit
@@ -227,11 +226,10 @@ docker cp CorsConfig\$1.class c9b2:/usr/local/tomcat/webapps/sqc-sys/WEB-INF/cla
 docker export ID > 文件名.tar<br>
 cat 文件名.tar | docker import - hanliang/ubuntu:7.7
 
-给hanliang/ubuntu7.7添加vim功能后提交成为一个新的镜像<br>
--m 提交信息 -a 作者<br>
 docker commit是黑箱操作，添加新的修改后的层，多次修改会使镜像臃肿<br>
+给hanliang/ubuntu7.7添加vim功能后提交成为一个新的镜像<br>
 进入容器执行：apt-get update，apt-get -y install vim<br>
-docker commit -m="new hanliang/ubuntu image" -a="HL" ID hanliang/ubuntu:7.7.7
+docker commit -m="new hanliang/ubuntu image" -a="author" ID hanliang/ubuntu:7.7.7
 
 容器数据卷用来数据持久化，把容器内的数据保存到主机的硬盘，实现数据互通<br>
 docker run -it --privileged=true -v /主机磁盘路径:/容器内的目录 仓库名 /bin/bash<br>
