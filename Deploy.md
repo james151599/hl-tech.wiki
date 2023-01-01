@@ -186,7 +186,7 @@ docker save -o 文件名.tar 仓库名<br>
 docker load --input 文件名.tar
 
 运行一个容器<br>
--i 交互式 -t 终端 -d 后台运行容器 -p 指定端口映射 --name 自定义容器名字<br>
+-i 交互式 -t 终端 -d 后台运行容器 -p 指定端口映射(主机端口:容器端口) --name 自定义容器名字<br>
 docker run -it --name=my_ubuntu ubuntu /bin/bash<br>
 查看操作系统版本<br>
 cat /etc/os-release<br>
@@ -226,15 +226,20 @@ docker cp CorsConfig\$1.class c9b2:/usr/local/tomcat/webapps/sqc-sys/WEB-INF/cla
 docker export ID > 文件名.tar<br>
 cat 文件名.tar | docker import - hanliang/ubuntu:7.7
 
+<img src="联合文件系统" width="70%" height="70%"/>
+
 docker commit是黑箱操作，添加新的修改后的层，多次修改会使镜像臃肿<br>
 给hanliang/ubuntu7.7添加vim功能后提交成为一个新的镜像<br>
 进入容器执行：apt-get update，apt-get -y install vim<br>
 docker commit -m="new hanliang/ubuntu image" -a="author" ID hanliang/ubuntu:7.7.7
 
-容器数据卷用来数据持久化，把容器内的数据保存到主机的硬盘，实现数据互通<br>
+容器数据卷用来数据持久化，把容器内的数据保存到主机的硬盘，实现数据共享互通<br>
 docker run -it --privileged=true -v /主机磁盘路径:/容器内的目录 仓库名 /bin/bash<br>
 docker run -it --privileged=true -v /tmp/host_data:/tmp/docker_data --name=first hanliang/ubuntu:7.7.7 /bin/bash<br>
 docker inspect ID 查看挂载"Mounts": [
+
+继承容器数据卷，实现复用<br>
+docker run -it --privileged=true --volumes-from first --name=second hanliang/ubuntu:7.7.7 /bin/bash
 
 创建数据卷关联到容器内的目录<br>
 docker volume create todo-db<br>
@@ -242,13 +247,6 @@ docker run -d -v todo-db:/etc/todos getting-started
 
 查看数据卷信息<br>
 docker volume inspect todo-db
-
-继承容器数据卷，实现复用<br>
-docker run -it --privileged=true --volumes-from first --name=second hanliang/ubuntu:7.7.7 /bin/bash
-
-同步宿主机的日期时间<br>
-docker cp -L /usr/share/zoneinfo/Asia/Shanghai 容器ID:/etc/localtime<br>
-执行date查看修改
 
 ### mysql-redis-mq安装
 https://hub.docker.com/_/mysql<br>
@@ -261,7 +259,8 @@ docker run -d -p 3306:3306 --privileged=true --name=mysql \\<br>
 -v /var/hl_backup/mysql/conf:/etc/mysql \\<br>
 -e MYSQL_ROOT_PASSWORD=root 镜像ID
 
-docker cp /usr/share/zoneinfo/Asia/Shanghai 容器ID:/etc/localtime 同步时间
+docker cp /usr/share/zoneinfo/Asia/Shanghai 容器ID:/etc/localtime 同步时间<br>
+执行date查看修改
 
 修改/etc/mysql/my.cnf<br>
 修改/etc/mysql/conf.d/docker.cnf文件，添加新行skip-grant-tables后重启容器<br>
@@ -302,7 +301,11 @@ flush privileges;<br>
 https://hub.docker.com/_/redis<br>
 docker pull redis<br>
 https://redis.io/docs/manual/config/<br>
-下载对应版本的redis.conf放到/var/hl_backup/redis/conf下
+下载对应版本的redis.conf放到/var/hl_backup/redis/conf下<br>
+requirepass 123456<br>
+bind 127.0.0.1<br>
+daemonize no<br>
+protected-mode no
 
 docker run -d -p 6379:6379 --privileged=true --name=redis \\<br>
 -v /var/hl_backup/redis/conf:/usr/local/etc/redis \\<br>
