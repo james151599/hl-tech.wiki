@@ -315,7 +315,7 @@ docker run -d -p 6379:6379 --privileged=true --name=redis \\<br>
 https://hub.docker.com/_/rabbitmq<br>
 docker pull rabbitmq<br>
 https://www.rabbitmq.com/configure.html#configuration-files<br>
-把rabbitmq.conf放到/etc/rabbitmq下
+把rabbitmq.conf放到/var/hl_backup/rabbitmq/conf下
 
 docker run -d -p 5672:5672 -p 15672:15672 --name rabbitmq \\<br>
 -v /var/hl_backup/rabbitmq/conf:/etc/rabbitmq \\<br>
