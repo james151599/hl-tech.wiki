@@ -133,7 +133,7 @@ docker把源代码和运行环境和配置等组件打包成镜像，哪里运�
 容器只包含应用需要的最小linux系统环境<br>
 通过端口先找到docker容器再操作里面的应用程序
 
-<img src="https://user-images.githubusercontent.com/46298170/210468205-6e7b2a1b-939a-4b97-b0cc-ce7cc4b7b47e.png" width="10%" height="10%"/>
+<img src="https://user-images.githubusercontent.com/46298170/210468205-6e7b2a1b-939a-4b97-b0cc-ce7cc4b7b47e.png" width="35%" height="35%"/>
 
 安装所需的软件包和仓库<br>
 yum install -y yum-utils
