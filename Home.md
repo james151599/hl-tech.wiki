@@ -12,8 +12,9 @@
 已知一个数的补码，求原码的操作就是对该补码再求补码<br>
 二进制下有多少位数参加运算，模就是在1的后面加上多少个0<br>
 负数的补码等于模减去该数的绝对值<br>
-八位二进制只能表示0到127和-0到-127。-0用作-128的补码<br>
-<img src="https://user-images.githubusercontent.com/46298170/204432834-afa476a2-fbc1-4a34-9083-4c002310b9c6.png" width="70%" height="70%"/>
+八位二进制只能表示0到127和-0到-127。-0用作-128的补码
+
+<img src="https://user-images.githubusercontent.com/46298170/204432834-afa476a2-fbc1-4a34-9083-4c002310b9c6.png" width="75%" height="75%"/>
 
 ### 运算符表达式
 数值在 -128 至 127 之间时会直接使用缓存中的对象，整型包装类对象之间比较用Objects.equals<br>
@@ -44,8 +45,10 @@ extends的根本原因是因为要复用，implements的根本原因是需要定
 选择抽象类的时候通常是需要定义子类的行为又要为子类提供通用的功能<br>
 子类拥有父类非 private 的属性和方法<br>
 子类定义equals要先调用父类的equals，定义hashCode要加上super.hashCode()<br>
-JVM加载一个类会给这个类创建一个instanceKlass保存在元空间，使用new创建一个实例会创建一个instanceOopDesc<br>
-<img src="https://user-images.githubusercontent.com/46298170/204470382-97268026-c3d6-49de-8660-05dd1d584f9c.png" width="70%" height="70%"/><br>
+JVM加载一个类会给这个类创建一个instanceKlass保存在元空间，使用new创建一个实例会创建一个instanceOopDesc
+
+<img src="https://user-images.githubusercontent.com/46298170/204470382-97268026-c3d6-49de-8660-05dd1d584f9c.png" width="75%" height="75%"/>
+
 成员内部类的实例总有一个隐式引用指向创建它的外部类实例(编译器修改内部类构造器传入this引用) OuterClass.this<br>
 成员内部类不能定义静态域和静态方法，因为外部类没有实例化成员内部类没有被加载，可以定义final常量<br>
 定义在实例方法中的局部内部类可以访问外部类的所有变量和方法，定义在静态方法中的局部内部类只能访问外部类的静态变量和静态方法<br>
