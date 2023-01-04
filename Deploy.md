@@ -133,6 +133,7 @@ docker把源代码和运行环境和配置等组件打包成镜像，哪里运�
 容器只包含应用需要的最小linux系统环境<br>
 通过端口先找到docker容器再操作里面的应用程序
 
+<img src="https://user-images.githubusercontent.com/46298170/210468205-6e7b2a1b-939a-4b97-b0cc-ce7cc4b7b47e.png" width="10%" height="10%"/>
 
 安装所需的软件包和仓库<br>
 yum install -y yum-utils
@@ -226,9 +227,10 @@ docker cp CorsConfig\$1.class c9b2:/usr/local/tomcat/webapps/sqc-sys/WEB-INF/cla
 docker export ID > 文件名.tar<br>
 cat 文件名.tar | docker import - hanliang/ubuntu:7.7
 
-<img src="联合文件系统" width="70%" height="70%"/>
+<img src="https://user-images.githubusercontent.com/46298170/210467516-5783a46a-80c5-4bdf-bba2-073a46a43ee9.png" width="70%" height="70%"/><br>
+<img src="https://user-images.githubusercontent.com/46298170/210467773-9a57b856-f889-4246-8304-167c4b9de542.png" width="70%" height="70%"/>
 
-docker commit是黑箱操作，添加新的修改后的层，多次修改会使镜像臃肿<br>
+docker commit是黑箱操作，添加新的修改后的层，多次修改会使镜像臃肿
 给hanliang/ubuntu7.7添加vim功能后提交成为一个新的镜像<br>
 进入容器执行：apt-get update，apt-get -y install vim<br>
 docker commit -m="new hanliang/ubuntu image" -a="author" ID hanliang/ubuntu:7.7.7
