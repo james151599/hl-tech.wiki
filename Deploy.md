@@ -116,8 +116,8 @@ git push
 
 遇到冲突执行git mergetool按照提示操作后执行git commit -a -m "solve conflicts"
 
-<img src="https://user-images.githubusercontent.com/46298170/206342439-e20dab0f-7928-4413-bf27-d8c73a9c3981.png" width="70%" height="70%"/><br>
-<img src="https://user-images.githubusercontent.com/46298170/206342480-1b0dbc0c-76af-4a4e-aeec-cb972b76c166.png" width="70%" height="70%"/>
+<img src="https://user-images.githubusercontent.com/46298170/206342439-e20dab0f-7928-4413-bf27-d8c73a9c3981.png" width="75%" height="75%"/><br>
+<img src="https://user-images.githubusercontent.com/46298170/206342480-1b0dbc0c-76af-4a4e-aeec-cb972b76c166.png" width="75%" height="75%"/>
 
 当你试图合并两个分支时， 如果顺着一个分支走下去能够到达另一个分支，那么 Git 在合并两者的时候， 只会简单的将指针向前推进（指针右移fast-forward）<br>
 如果不能 Git 会使用两个分支的末端所指的快照以及这两个分支的公共祖先，做一个三方合并形成新的快照并且自动创建一个新的提交指向它
@@ -227,8 +227,8 @@ docker cp CorsConfig\$1.class c9b2:/usr/local/tomcat/webapps/sqc-sys/WEB-INF/cla
 docker export ID > 文件名.tar<br>
 cat 文件名.tar | docker import - hanliang/ubuntu:7.7
 
-<img src="https://user-images.githubusercontent.com/46298170/210467516-5783a46a-80c5-4bdf-bba2-073a46a43ee9.png" width="70%" height="70%"/><br>
-<img src="https://user-images.githubusercontent.com/46298170/210467773-9a57b856-f889-4246-8304-167c4b9de542.png" width="70%" height="70%"/>
+<img src="https://user-images.githubusercontent.com/46298170/210467516-5783a46a-80c5-4bdf-bba2-073a46a43ee9.png" width="75%" height="75%"/><br>
+<img src="https://user-images.githubusercontent.com/46298170/210467773-9a57b856-f889-4246-8304-167c4b9de542.png" width="75%" height="75%"/>
 
 docker commit是黑箱操作，添加新的修改后的层，多次修改会使镜像臃肿
 给hanliang/ubuntu7.7添加vim功能后提交成为一个新的镜像<br>
