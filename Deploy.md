@@ -21,7 +21,8 @@ netstat -nlpt 查看服务端口
 本机/root/.ssh下执行ssh-keygen -t ed25519或ssh-keygen -t rsa -b 4096<br>
 将公钥证书id_rsa.pub复制到对方服务器/root/.ssh下改名为authorized_keys<br>
 如果有多台计算机需要与对方服务器进行传输，则只需将id_rsa.pub中的内容复制到authorized_keys文件中即可<br>
-cat id_rsa.pub >> authorized_keys<br>
+cat id_rsa.pub >> authorized_keys
+
 scp命令要确保使用的用户具有可读写远程服务器目录和文件的权限<br>
 scp -P 12202 test.txt lasa@192.168.17.201:/data/test
 
@@ -45,8 +46,8 @@ start jre/bin/java -jar -Djava.library.path=/home/watchlib -Dprofiles.active="te
 
 nohup java -jar -Djava.library.path=/home/watchlib lasa_send-0.0.1-SNAPSHOT.jar & 在系统后台不挂断地运行命令
 
-`Process p = Runtime.getRuntime().exec(new String[] {"/bin/bash", "-c", "chown " + ftpUser + ":" + ftpUser + " " + path});`<br>
-`p.waitFor();`
+`Process p = Runtime.getRuntime().exec(new String[] {"/bin/bash", "-c", "chown " + ftpUser + ":" + ftpUser + " " + path});
+p.waitFor();`
 
 ### Git命令
 清理残留<br>
