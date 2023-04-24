@@ -54,9 +54,9 @@ start mshta vbscript:createobject("wscript.shell").run("""%~nx0"" h",0)(window.c
 :begin<br>
 start /b jre/bin/java -jar -Dprofiles.active="test" sqc-be-start-0.0.1-SNAPSHOT.jar
 
-exeJar2.bat后台启动jar<br>
+starBat.vbs后台启动jar<br>
 Set hd = CreateObject("Wscript.Shell")<br>
-hd.run "cmd /c exeJar2.bat",vbhide
+hd.run "cmd /c exeJar.bat",vbhide
 
 设置目录权限<br>
 `Process p = Runtime.getRuntime().exec(new String[] {"/bin/bash", "-c", "chown " + ftpUser + ":" + ftpUser + " " + path});
