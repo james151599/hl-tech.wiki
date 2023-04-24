@@ -65,7 +65,7 @@ p.waitFor();`
 把jar做成windows服务<br>
 https://github.com/winsw/winsw/releases<br>
 把WinSW-x64.exe改名为jar包名.exe，sample-minimal.xml改名为jar包名.xml<br>
-<img src="https://user-images.githubusercontent.com/46298170/233916358-671d6507-eb0c-41b9-a2e1-60f48ad3cf39.png" width="75%" height="75%"/>
+<img src="https://user-images.githubusercontent.com/46298170/233916358-671d6507-eb0c-41b9-a2e1-60f48ad3cf39.png" width="85%" height="85%"/>
 
 ### Git命令
 清理残留<br>
