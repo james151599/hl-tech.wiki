@@ -47,19 +47,25 @@ start jre/bin/java -jar -Djava.library.path=/home/watchlib -Dprofiles.active="te
 在系统后台不挂断地运行命令<br>
 nohup java -jar testApp.jar &
 
-.bat后台启动jar文件<br>
+exeJar.bat后台启动jar<br>
 @echo off<br>
 if "%1"=="h" goto begin<br>
 start mshta vbscript:createobject("wscript.shell").run("""%~nx0"" h",0)(window.close)&&exit<br>
 :begin<br>
 start /b jre/bin/java -jar -Dprofiles.active="test" sqc-be-start-0.0.1-SNAPSHOT.jar
 
+exeJar2.bat后台启动jar<br>
 Set hd = CreateObject("Wscript.Shell")<br>
 hd.run "cmd /c exeJar2.bat",vbhide
 
 设置目录权限<br>
 `Process p = Runtime.getRuntime().exec(new String[] {"/bin/bash", "-c", "chown " + ftpUser + ":" + ftpUser + " " + path});
 p.waitFor();`
+
+把jar做成windows服务<br>
+https://github.com/winsw/winsw/releases<br>
+把WinSW-x64.exe改名为jar包名.exe，sample-minimal.xml改名为jar包名.xml<br>
+<img src="https://user-images.githubusercontent.com/46298170/233916358-671d6507-eb0c-41b9-a2e1-60f48ad3cf39.png" width="75%" height="75%"/>
 
 ### Git命令
 清理残留<br>
