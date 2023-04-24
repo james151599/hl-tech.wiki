@@ -22,7 +22,8 @@ netstat -nlpt 查看服务端口
 将公钥证书id_rsa.pub复制到对方服务器/root/.ssh下改名为authorized_keys<br>
 如果有多台计算机需要与对方服务器进行传输，则只需将id_rsa.pub中的内容复制到authorized_keys文件中即可<br>
 cat id_rsa.pub >> authorized_keys<br>
-scp -P12202  test.txt lasa@192.168.17.201:/data/ls-test
+scp命令要确保使用的用户具有可读写远程服务器目录和文件的权限<br>
+scp -P 12202 test.txt lasa@192.168.17.201:/data/test
 
 ### 打包和运行jar
 rmdir /s/q agentServerDir<br>
