@@ -44,8 +44,20 @@ cmd /c cd C:/Program Files (x86)/Nuctech/SQCSWorkStation && Nuctech.Client.SQCS.
 
 start jre/bin/java -jar -Djava.library.path=/home/watchlib -Dprofiles.active="test" agentServer.jar
 
-nohup java -jar -Djava.library.path=/home/watchlib lasa_send-0.0.1-SNAPSHOT.jar & 在系统后台不挂断地运行命令
+在系统后台不挂断地运行命令<br>
+nohup java -jar testApp.jar &
 
+.bat后台启动jar文件<br>
+@echo off<br>
+if "%1"=="h" goto begin<br>
+start mshta vbscript:createobject("wscript.shell").run("""%~nx0"" h",0)(window.close)&&exit<br>
+:begin<br>
+start /b jre/bin/java -jar -Dprofiles.active="test" sqc-be-start-0.0.1-SNAPSHOT.jar
+
+Set hd = CreateObject("Wscript.Shell")<br>
+hd.run "cmd /c exeJar2.bat",vbhide
+
+设置目录权限<br>
 `Process p = Runtime.getRuntime().exec(new String[] {"/bin/bash", "-c", "chown " + ftpUser + ":" + ftpUser + " " + path});
 p.waitFor();`
 
