@@ -10,8 +10,6 @@
 firewall-cmd --permanent --zone=public --add-port=22/tcp<br>
 firewall-cmd --permanent --zone=public --add-port=80/tcp<br>
 firewall-cmd --permanent --zone=public --add-service=ftp<br>
-firewall-cmd --permanent --zone=public --add-port=20/tcp<br>
-firewall-cmd --permanent --zone=public --add-port=21/tcp<br>
 service firewalld restart<br>
 firewall-cmd --list-all<br>
 ssh root@localhost -p 22 测试本机访问<br>
@@ -37,6 +35,8 @@ jar cvfm agentServer.jar MANIFEST.MF -C bin/ .<br>
 ::更新现有的归档文件，但jar in jar不能被识别到<br>
 jar uvf agentServer.jar -C lib/ .<br>
 move /y agentServer.jar agentServerDir<br>
+jar包读取配置文件<br>
+ClassLoader.getSystemResourceAsStream("configIP.txt");<br>
 if not exist %cd%/test.txt echo "not exist"
 
 进入目录，调用程序传参数<br>
@@ -54,7 +54,7 @@ start mshta vbscript:createobject("wscript.shell").run("""%~nx0"" h",0)(window.c
 :begin<br>
 start /b jre/bin/java -jar -Dprofiles.active="test" sqc-be-start-0.0.1-SNAPSHOT.jar
 
-starBat.vbs后台启动jar<br>
+startBat.vbs后台启动jar<br>
 Set hd = CreateObject("Wscript.Shell")<br>
 hd.run "cmd /c exeJar.bat",vbhide
 
