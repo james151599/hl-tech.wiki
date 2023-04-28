@@ -212,7 +212,7 @@ docker save -o 文件名.tar 仓库名<br>
 docker load --input 文件名.tar
 
 运行一个容器<br>
--i 交互式 -t 终端 -d 后台运行容器 -p 指定端口映射(主机端口:容器端口) --name 自定义容器名字<br>
+-i 交互式 -t 终端 -d 后台运行容器 -p 指定端口映射(主机端口:容器端口) -v 挂载路径(主机路径:容器路径) --name 自定义容器名字<br>
 docker run -it --name=my_ubuntu ubuntu /bin/bash<br>
 查看操作系统版本<br>
 cat /etc/os-release<br>
