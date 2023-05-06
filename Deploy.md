@@ -68,9 +68,19 @@ https://github.com/winsw/winsw/releases<br>
 <img src="https://user-images.githubusercontent.com/46298170/233916358-671d6507-eb0c-41b9-a2e1-60f48ad3cf39.png" width="85%" height="85%"/>
 
 ### linux命令
-df -h
-
+查看目录大小<br>
+df -h<br>
 du -hd1
+
+查看全路径的指定文件<br>
+find / -name *.tar
+
+查看服务端口<br>
+netstat -nlpt | grep 8089
+
+修改查看日期时间<br>
+date -s "20220525 09:36:50"<br>
+hwclock --show
 
 ### Git命令
 清理残留<br>
