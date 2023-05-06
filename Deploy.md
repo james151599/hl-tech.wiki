@@ -275,6 +275,9 @@ docker run -d -v todo-db:/etc/todos getting-started
 查看数据卷信息<br>
 docker volume inspect todo-db
 
+清除docker日志文件<br>
+<img src="https://user-images.githubusercontent.com/46298170/236594625-f929ceb9-f4e6-4b8f-aede-dde224408bd4.png" width="75%" height="75%"/>
+
 ### mysql-redis-mq安装
 https://hub.docker.com/_/mysql<br>
 docker pull mysql<br>
