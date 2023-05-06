@@ -10,7 +10,7 @@
 firewall-cmd --permanent --zone=public --add-port=22/tcp<br>
 firewall-cmd --permanent --zone=public --add-port=80/tcp<br>
 firewall-cmd --permanent --zone=public --add-service=ftp<br>
-service firewalld restart<br>
+firewall-cmd --reload<br>
 firewall-cmd --list-all<br>
 ssh root@localhost -p 22 测试本机访问<br>
 netstat -nlpt 查看服务端口
@@ -278,7 +278,7 @@ docker volume inspect todo-db
 清除docker日志文件<br>
 <img src="https://user-images.githubusercontent.com/46298170/236594625-f929ceb9-f4e6-4b8f-aede-dde224408bd4.png" width="75%" height="75%"/>
 
-### mysql-redis-mq安装
+### mysql-redis-mq-minio安装
 https://hub.docker.com/_/mysql<br>
 docker pull mysql<br>
 先普通启动容器，把/etc/mysql下的配置文件全部拷贝到/var/hl_backup/mysql/conf下<br>
@@ -347,7 +347,7 @@ docker pull rabbitmq<br>
 https://www.rabbitmq.com/configure.html#configuration-files<br>
 把rabbitmq.conf放到/var/hl_backup/rabbitmq/conf下
 
-docker run -d -p 5672:5672 -p 15672:15672 --name rabbitmq \\<br>
+docker run -d -p 5672:5672 -p 15672:15672 --name=rabbitmq \\<br>
 -v /var/hl_backup/rabbitmq/conf:/etc/rabbitmq \\<br>
 镜像ID
 
@@ -356,3 +356,9 @@ rabbitmq-plugins enable rabbitmq_management
 rabbitmqctl add_user admin admin<br>
 rabbitmqctl set_user_tags admin administrator<br>
 rabbitmqctl set_permissions -p / admin ".\*" ".\*" ".\*"
+
+https://hub.docker.com/r/minio/minio<br>
+podman run -p 9000:9000 -p 9001:9001 \\<br>
+quay.io/minio/minio server -v /var/hl_backup/minio/data:/data --console-address ":9001"<br>
+http://127.0.0.1:9000/<br>
+minioadmin/minioadmin
