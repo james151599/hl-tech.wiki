@@ -68,6 +68,9 @@ https://github.com/winsw/winsw/releases<br>
 <img src="https://user-images.githubusercontent.com/46298170/233916358-671d6507-eb0c-41b9-a2e1-60f48ad3cf39.png" width="85%" height="85%"/>
 
 ### linux命令
+条件杀进程<br>
+ps -ef|grep ffmpeg|awk '{print $2}'|xargs kill -9
+
 查看目录大小<br>
 df -h<br>
 du -hd1
