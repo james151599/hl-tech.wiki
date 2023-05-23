@@ -235,6 +235,9 @@ exit
 查看容器信息和占用空间，包含已退出的<br>
 docker ps -as
 
+只看退出的<br>
+docker ps -a -f status=exited
+
 ctrl+p+q 退出容器但不停止容器
 
 启动已停止的容器，重启容器，停止容器<br>
