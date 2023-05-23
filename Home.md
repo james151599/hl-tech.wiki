@@ -34,7 +34,7 @@ Class var = null; var instanceof Class == false<br>
 编译器只允许调用在类中声明的方法，调用的方法依赖于变量的实际实例类型<br>
 覆盖方法的返回类型是被覆盖方法的返回类型或其子类型，抛出的异常是被覆盖方法的返回类型或其子类型<br>
 依赖uses-a聚合has-a继承is-a<br>
-this, super表示隐式参数，this是一个指向本对象的指针，super是一个Java关键字，this()或super() 为构造函数中的第一条语句<br>
+this, super表示隐式参数，this是一个指向本对象的指针，super是一个Java关键字，this() 或super() 为构造函数中的第一条语句<br>
 父类静态元素按定义顺序 -> 子类静态元素按定义顺序 -> 父类动态元素按定义顺序 -> 父类构造器 -> 子类动态元素按定义顺序 -> 子类构造器<br>
 extends的根本原因是因为要复用，implements的根本原因是需要定义一个标准<br>
 不需要被继承的类用final修饰<br>
