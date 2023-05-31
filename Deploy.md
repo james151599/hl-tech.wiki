@@ -78,6 +78,9 @@ du -hd1
 查看全路径的指定文件<br>
 find / -name *.tar
 
+删除当前目录及子目录中距当前时间2天前创建的文件
+find ./ -ctime 2|xargs rm -f
+
 查看服务端口<br>
 netstat -nlpt | grep 8089
 
