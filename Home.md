@@ -67,4 +67,16 @@ hash冲突是指两个对象的hashCode相等但equals不相等
 ### 数组集合
 Arrays.copyOf拷贝数组，增加数组的大小<br>
 数组的公共clone方法创建一个新的数组，是浅拷贝<br>
-集合的 toArray(T[] array) 传入的是类型相同长度为0的空数组性能最好 list.toArray(new String[0]);
+集合的 toArray(T[] array) 传入的是类型相同长度为0的空数组性能最好 list.toArray(new String[0]);<br>
+LinkedHashSet保证元素添加的顺序，TreeSet保证元素自然的顺序(升序排列)<br>
+HashMap在计算元素要存放在数组中的index的时候用位运算代替了取模运算，要求HashMap的容量一定要是2的幂，不然会造成空间浪费<br>
+Arrays.asList是一个Arrays的内部类一个视图List对它进行增删操作会报错，new ArrayList<>(Arrays.asList("1", "2", "3"));变成真正ArrayList<br>
+操作线程不安全的集合时modCount和expectedModCount不同会抛出并发修改异常CME<br>
+modCount是AbstractList和HashMap的属性，expectedModCount是AbstractList$Itr和HashMap$HashIterator的属性<br>
+对Stream的任何修改都不会修改背后的数据源，Stream一旦遍历过就会失效就像容器的迭代器那样，想要再次遍历必须重新生成<br>
+filter：用于过滤出符合条件的元素<br>
+limit：用于返回前n个元素<br>
+skip：用于扔掉前n个元素<br>
+map：用于对流中的每个元素进行映射处理，然后再形成新的流<br>
+peek：用于 debug 调试流中间结果，不能形成新的流，但能修改引用类型字段的值<br>
+foreach：用于遍历，会中断流操作
