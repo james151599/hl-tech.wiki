@@ -4,7 +4,9 @@
 3. [MySQL](#MySQL)
 
 ### Redis
-RDB采用二进制 + 数据压缩的方式写磁盘，AOF记录的是每一次写命令<br>
+I/O多路复用和键值对读写是单线程，持久化、异步删除、集群数据同步等是多线程<br>
+RDB采用二进制 + 数据压缩的方式写磁盘bgsave方式，AOF记录的是每一次执行成功的写命令(同步写回，每秒写回，操作系统控制的写回)
+
 <img src="https://user-images.githubusercontent.com/46298170/241866213-fe7f5d10-f9d4-43c8-8a38-dd3634cbccec.png" width="70%" height="70%"/><br>
 客户端分片：<br>
 <img src="https://user-images.githubusercontent.com/46298170/241872452-1488434a-2d6d-4d57-b64d-4ef8f9762714.jpg" width="70%" height="70%"/><br>
