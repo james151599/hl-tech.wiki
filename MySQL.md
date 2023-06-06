@@ -16,4 +16,4 @@
 最左前缀匹配：先按照左边的key进行排序，左边的key相同时再依次按照右边的key排序。要求查询语句的where条件中包含最左边的索引的值<br>
 索引跳跃扫描：支持不符合组合索引最左前缀匹配条件下的SQL依然能够使用组合索引
 
-<img src="https://user-images.githubusercontent.com/46298170/243627847-100a6699-b3c7-4d49-98f6-5b06eb7c4e5c.png" width="75%" height="75%"/>
+<img src="https://user-images.githubusercontent.com/46298170/243627847-100a6699-b3c7-4d49-98f6-5b06eb7c4e5c.png" width="70%" height="70%"/>
