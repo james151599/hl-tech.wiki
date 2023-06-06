@@ -1,7 +1,6 @@
 # 中间件相关
 1. [Redis](#Redis)
 2. [RabbitMQ](#RabbitMQ)
-3. [MySQL](#MySQL)
 
 ### Redis
 I/O多路复用和键值对读写是单线程，持久化、异步删除、集群数据同步等是多线程<br>
