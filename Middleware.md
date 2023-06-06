@@ -16,9 +16,9 @@ fork的作用是复制一个与当前进程一样的子进程，所有数据(变
 服务端分片：<br>
 <img src="https://user-images.githubusercontent.com/46298170/241872488-56a57e80-9639-4619-b1d4-8d7c546d6d0c.jpg" width="70%" height="70%"/>
 
-key名设计 业务名:表名:id
-value设计 string类型控制在10KB以内，hash、list、set、zset元素个数不要超过5000
-控制key的生命周期设置过期时间，不过期的数据重点关注idletime
-hgetall，lrange，smembers，zrange，sinter不要过多地使用要明确N的值，遍历可以使用hscan、sscan、zscan代替
-禁止线上使用keys，flushall，flushdb等
+key名设计 业务名:表名:id<br>
+value设计 string类型控制在10KB以内，hash、list、set、zset元素个数不要超过5000<br>
+控制key的生命周期设置过期时间，不过期的数据重点关注idletime<br>
+hgetall，lrange，smembers，zrange，sinter不要过多地使用要明确N的值，遍历可以使用hscan、sscan、zscan代替<br>
+禁止线上使用keys，flushall，flushdb等<br>
 使用批量操作提高效率如mget、mset
