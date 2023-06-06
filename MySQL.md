@@ -10,10 +10,10 @@
 页内用二分法查询记录
 
 ### 索引相关
-<img src="https://user-images.githubusercontent.com/46298170/243626402-208d9cdc-58f8-4686-bf03-7820310253c7.jpg" width="70%" height="70%"/><br>
-<img src="https://user-images.githubusercontent.com/46298170/243626438-d03a4cbf-9666-47c9-ada6-d343c6c8b4e4.jpg" width="70%" height="70%"/>
+<img src="https://user-images.githubusercontent.com/46298170/243626402-208d9cdc-58f8-4686-bf03-7820310253c7.jpg" width="75%" height="75%"/><br>
+<img src="https://user-images.githubusercontent.com/46298170/243626438-d03a4cbf-9666-47c9-ada6-d343c6c8b4e4.jpg" width="75%" height="75%"/>
 
 最左前缀匹配：先按照左边的key进行排序，左边的key相同时再依次按照右边的key排序。要求查询语句的where条件中包含最左边的索引的值<br>
 索引跳跃扫描：支持不符合组合索引最左前缀匹配条件下的SQL依然能够使用组合索引
 
-![9150717D-402F-49a5-8D64-CEE95A0B1E6F](https://github.com/james151599/hl-tech/assets/46298170/100a6699-b3c7-4d49-98f6-5b06eb7c4e5c)
+<img src="https://user-images.githubusercontent.com/46298170/243627847-100a6699-b3c7-4d49-98f6-5b06eb7c4e5c.png" width="75%" height="75%"/>
