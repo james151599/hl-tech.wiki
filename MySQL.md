@@ -1,8 +1,8 @@
 # MySQL相关
-1. [InnerDb存储引擎](#InnerDb存储引擎)
+1. [InnoDB存储引擎](#InnoDB存储引擎)
 2. [索引相关](#索引相关)
 
-### InnerDb存储引擎
+### InnoDB存储引擎
 <img src="https://user-images.githubusercontent.com/46298170/243625108-9c36754a-95ae-4472-9b76-9185b8fd1946.png" width="70%" height="70%"/>
 
 与磁盘交互的最小单位是页默认16K，通过上下页指针串联成双向链表，通过类型判断是数据页还是索引页<br>
