@@ -1,6 +1,13 @@
 # MySQL相关
-1. [InnoDB存储引擎](#InnoDB存储引擎)
-2. [索引相关](#索引相关)
+1. [树结构](#树结构)
+2. [InnoDB存储引擎](#InnoDB存储引擎)
+3. [索引相关](#索引相关)
+
+### 树结构
+二叉树可能是链表形态，平衡二叉树调整树上的节点平衡左右子树的高度<br>
+二叉树每个节点只存储一个键值(key)和数据(data)，当数据量太大二叉树的节点将会非常多，高度也会极其高，查找数据时进行多次磁盘IO效率低<br>
+B树每个节点存储了更多的键值(key)和数据(data)，每个节点拥有更多的子节点，高度也会很低<br>
+B+树非叶子节点不存储数据就能存储更多的键值(key)，树就会更矮更胖
 
 ### InnoDB存储引擎
 <img src="https://user-images.githubusercontent.com/46298170/243625108-9c36754a-95ae-4472-9b76-9185b8fd1946.png" width="70%" height="70%"/>
@@ -16,6 +23,11 @@
 聚簇索引的数据是按照主键id排序，非聚簇索引的数据是按照索引列的值排序<br>
 聚簇索引的非叶子节点存的是主键id和页号，非聚簇索引的非叶子节点存的是索引列的值和页号<br>
 覆盖索引是指直接查到了需要的列不用再回表
+
+```sql
+select * from user where id>=18 and id <40
+```
+
 <img src="https://user-images.githubusercontent.com/46298170/243626402-208d9cdc-58f8-4686-bf03-7820310253c7.jpg" width="75%" height="75%"/><br>
 <img src="https://user-images.githubusercontent.com/46298170/243626438-d03a4cbf-9666-47c9-ada6-d343c6c8b4e4.jpg" width="75%" height="75%"/>
 
