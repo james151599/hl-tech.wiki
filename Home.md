@@ -65,6 +65,7 @@ identityHashCode返回对象物理内存地址产生的hash值，不管是否重
 hash冲突是指两个对象的hashCode相等但equals不相等
 
 ### 数组集合
+line.split("\t",7);数组末尾有多个\t指定划分后的数组大小<br>
 Arrays.copyOf拷贝数组，增加数组的大小<br>
 数组的公共clone方法创建一个新的数组，是浅拷贝<br>
 集合的 toArray(T[] array) 传入的是类型相同长度为0的空数组性能最好 list.toArray(new String[0]);<br>
