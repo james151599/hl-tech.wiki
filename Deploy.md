@@ -149,7 +149,7 @@ git reset --soft --hard 历史版本号 【重置到之前版本保留或丢弃s
 以上说的是还未push的commit，对于已经push的需要强制推送 git push -f 来覆盖被reset的commit<br>
 将HEAD指向历史的某个版本并删掉后面的版本<br>
 git reset --hard 1ac7f<br>
-git push -f
+git push -f<br>
 git revert 历史版本号 【revert掉自己的提交】
 
 删掉历史的某个版本不影响其它版本并提交一个新版本<br>
