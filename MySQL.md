@@ -51,7 +51,7 @@ select name,group_concat(code) from mytable group by name;&nbsp;&nbsp;&nbsp;name
 select * from mytable order by char_length(name);&nbsp;&nbsp;&nbsp;获取字符的长度<br>
 select locate('苏三',name) from mytable&nbsp;&nbsp;&nbsp;查找某个关键字的位置，类似instr和position<br>
 update mytable set name=replace(name,'A','B')&nbsp;&nbsp;&nbsp;将name中的字符A替换成B<br>
-select ... for update&nbsp;&nbsp;&nbsp;锁住一行记录，需注意for update前的id条件必须是表的主键或者唯一索引，不然行锁会失效变成表锁<br>
+select ... for update&nbsp;&nbsp;&nbsp;锁住一行记录，需注意for update前的id条件必须是表的主键或者唯一索引，不然行锁**可能**会失效变成表锁<br>
 on duplicate key update name='苏三'&nbsp;&nbsp;&nbsp;主键或唯一索引不存在就插入数据，否则更新数据，高并发的场景下可能会死锁<br>
 show create table mytable&nbsp;&nbsp;&nbsp;查看表信息<br>
 explain ...&nbsp;&nbsp;&nbsp;查看执行计划<br>
