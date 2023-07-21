@@ -65,34 +65,32 @@ p.waitFor();`
 把jar做成windows服务<br>
 https://github.com/winsw/winsw/releases<br>
 把WinSW-x64.exe改名为jar包名.exe，sample-minimal.xml改名为jar包名.xml<br>
-<img src="https://user-images.githubusercontent.com/46298170/233916358-671d6507-eb0c-41b9-a2e1-60f48ad3cf39.png" width="85%" height="85%"/>
+<img src="https://user-images.githubusercontent.com/46298170/233916358-671d6507-eb0c-41b9-a2e1-60f48ad3cf39.png" width="85%" height="85%"/><br>
 打普通jar包<br>
-···
-  <build>
-    <plugins>
-      <plugin>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-maven-plugin</artifactId>
-        <configuration>
-          <skip>true</skip>
-        </configuration>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-jar-plugin</artifactId>
-        <configuration>
-          <archive>
-            <addMavenDescriptor>false</addMavenDescriptor>
-          </archive>
-          <excludes>
-            <exclude>*.yml</exclude>
-            <exclude>META-INF/maven/**</exclude>
-          </excludes>
-        </configuration>
-      </plugin>
-    </plugins>
-  </build>
-···
+  <build><br>
+    <plugins><br>
+      <plugin><br>
+        <groupId>org.springframework.boot</groupId><br>
+        <artifactId>spring-boot-maven-plugin</artifactId><br>
+        <configuration><br>
+          <skip>true</skip><br>
+        </configuration><br>
+      </plugin><br>
+      <plugin><br>
+        <groupId>org.apache.maven.plugins</groupId><br>
+        <artifactId>maven-jar-plugin</artifactId><br>
+        <configuration><br>
+          <archive><br>
+            <addMavenDescriptor>false</addMavenDescriptor><br>
+          </archive><br>
+          <excludes><br>
+            <exclude>*.yml</exclude><br>
+            <exclude>META-INF/maven/**</exclude><br>
+          </excludes><br>
+        </configuration><br>
+      </plugin><br>
+    </plugins><br>
+  </build><br>
 
 ### linux命令
 条件杀进程<br>
