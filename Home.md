@@ -94,9 +94,14 @@ Arrays.asList是一个Arrays的内部类一个视图List对它进行增删操作
 操作线程不安全的集合时modCount和expectedModCount不同会抛出并发修改异常CME<br>
 modCount是AbstractList和HashMap的属性，expectedModCount是AbstractList$Itr和HashMap$HashIterator的属性<br>
 对Stream的任何修改都不会修改背后的数据源，Stream一旦遍历过就会失效就像容器的迭代器那样，想要再次遍历必须重新生成<br>
+parallelStream是并行流，内部以多线程并行执行的方式对流进行操作，流中的数据处理没有顺序要求<br>
+Optional类是一个可以为null的容器对象。如果值存在isPresent()方法返回true，调用get()方法返回该对象<br>
 filter：用于过滤出符合条件的元素<br>
+distinct：用于去重<br>
 limit：用于返回前n个元素<br>
 skip：用于扔掉前n个元素<br>
 map：用于对流中的每个元素进行映射处理，然后再形成新的流<br>
+reduce：把一个流缩减成一个值，如对集合求和、求乘积<br>
+sorted：用于排序<br>
 peek：用于 debug 调试流中间结果，不能形成新的流，但能修改引用类型字段的值<br>
 foreach：用于遍历，会中断流操作
