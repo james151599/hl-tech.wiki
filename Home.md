@@ -93,9 +93,13 @@ HashMap在计算元素要存放在数组中的index的时候用位运算代替�
 Arrays.asList是一个Arrays的内部类一个视图List对它进行增删操作会报错，new ArrayList<>(Arrays.asList("1", "2", "3"));变成真正ArrayList<br>
 操作线程不安全的集合时modCount和expectedModCount不同会抛出并发修改异常CME<br>
 modCount是AbstractList和HashMap的属性，expectedModCount是AbstractList$Itr和HashMap$HashIterator的属性<br>
-对Stream的任何修改都不会修改背后的数据源，Stream一旦遍历过就会失效就像容器的迭代器那样，想要再次遍历必须重新生成<br>
+Optional类是一个可以为null的容器对象<br>
+Optional.empty() 返回一个Optional容器对象而不是null<br>
+Optional.ofNullable(T value) 创建一个Optional对象，value为空时返回Optional.empty()<br>
+Optional.of(对象).orElseGet(Supplier<? extends T> other) 取不到值时返回指定的默认值<br>
+Optional.of(对象).ifPresent(Consumer<? super T> consumer) 判断Optional中是否有值，有值则执行consumer<br>
+对Stream的任何修改都不会修改背后的数据源（除引用对象数据），Stream一旦遍历过就会失效就像容器的迭代器那样，想要再次遍历必须重新生成<br>
 parallelStream是并行流，内部以多线程并行执行的方式对流进行操作，流中的数据处理没有顺序要求<br>
-Optional类是一个可以为null的容器对象。如果值存在isPresent()方法返回true，调用get()方法返回该对象<br>
 filter：用于过滤出符合条件的元素<br>
 distinct：用于去重<br>
 limit：用于返回前n个元素<br>
