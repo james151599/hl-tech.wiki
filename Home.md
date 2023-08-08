@@ -77,6 +77,7 @@ JVM加载一个类会给这个类创建一个instanceKlass保存在元空间，�
 
 ### 散列码equals
 散列码是一个整数用来确定对象在散列表中的索引位置，散列表存储的是键值对<br>
+需要对数组的长度取模运算得到索引，把散列值和数组长度-1做一个"与&"操作，位运算比取余%运算要快<br>
 字符串的hashCode是由内容导出的<br>
 HashSet先比较hashCode再调用equals方法来提高速度<br>
 identityHashCode返回对象物理内存地址产生的hash值，不管是否重写了hashCode方法<br>
@@ -91,6 +92,8 @@ Arrays.copyOf拷贝数组，增加数组的大小<br>
 LinkedHashSet保证元素添加的顺序，TreeSet保证元素自然的顺序(升序排列)<br>
 HashMap在计算元素要存放在数组中的index的时候用位运算代替了取模运算，要求HashMap的容量一定要是2的幂，不然会造成空间浪费<br>
 Arrays.asList是一个Arrays的内部类一个视图List对它进行增删操作会报错，new ArrayList<>(Arrays.asList("1", "2", "3"));变成真正ArrayList<br>
+java.util包下的集合类都是快速失败的，不能多线程并发修改（迭代过程中被修改）<br>
+java.util.concurrent包下的容器都是安全失败的，对原集合的拷贝进行操作，能多线程并发修改<br>
 操作线程不安全的集合时modCount和expectedModCount不同会抛出并发修改异常CME<br>
 modCount是AbstractList和HashMap的属性，expectedModCount是AbstractList$Itr和HashMap$HashIterator的属性<br>
 Optional类是一个可以为null的容器对象<br>
