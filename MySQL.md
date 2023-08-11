@@ -1,8 +1,17 @@
 # MySQL相关
-1. [树结构](#树结构)
-2. [InnoDB存储引擎](#InnoDB存储引擎)
-3. [索引相关](#索引相关)
-4. [好用语句](#好用语句)
+1. [基础要点](#基础要点)
+2. [树结构](#树结构)
+3. [InnoDB存储引擎](#InnoDB存储引擎)
+4. [索引相关](#索引相关)
+5. [好用语句](#好用语句)
+
+### 基础要点
+DATETIME和TIMESTAMP的表现格式都是YYYY-MM-DD HH:MM:SS还可以存储秒后6位小数秒，DATETIME的日期范围更大且存储时间与时区无关<br>
+DECIMAL和NUMERIC值作为字符串存储确保精度<br>
+count(1)会统计值为null的行，count(列名)不会统计此列为null的行<br>
+查询语句执行顺序：<br>
+<img src="https://user-images.githubusercontent.com/46298170/259968220-2e5482ba-d739-4bd8-ae45-c9ef25dbeb06.jpg" width="85%" height="85%"/><br>
+在mysql中distinct的执行顺序高于order by，distinct产生的虚拟临时表中没有order by的字段再执行order by不起作用，order by的字段必须要在select中
 
 ### 树结构
 二叉树可能是链表形态，平衡二叉树调整树上的节点平衡左右子树的高度<br>
