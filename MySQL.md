@@ -6,8 +6,10 @@
 5. [好用语句](#好用语句)
 
 ### 基础要点
+UNION ALL不会合并重复的记录行<br>
 DATETIME和TIMESTAMP的表现格式都是YYYY-MM-DD HH:MM:SS还可以存储秒后6位小数秒，DATETIME的日期范围更大且存储时间与时区无关<br>
 DECIMAL和NUMERIC值作为字符串存储确保精度<br>
+子查询表大的用exists，子查询表小的用in，not exists能走索引替换掉not in<br>
 count(1)会统计值为null的行，count(列名)不会统计此列为null的行<br>
 查询语句执行顺序：<br>
 <img src="https://user-images.githubusercontent.com/46298170/259968220-2e5482ba-d739-4bd8-ae45-c9ef25dbeb06.jpg" width="85%" height="85%"/><br>
