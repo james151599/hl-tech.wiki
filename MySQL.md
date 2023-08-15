@@ -21,6 +21,18 @@ binlog是追加写入，redo log是循环写入和擦除<br>
 <img src="https://user-images.githubusercontent.com/46298170/260650160-6a5fb1ca-dc60-4dcf-a5b8-ba07537308a4.jpg" width="70%" height="70%"/><br>
 两阶段提交就是让redo log和binlog表示事务的提交状态保持逻辑上的一致
 
+如果索引不能覆盖查询所需列，需要扫描一条记录就回表查询一次，这个读操作是随机IO，通常会比顺序全表扫描还慢<br>
+只有当索引的列顺序和ORDER BY子句的顺序完全一致，并且所有列的排序方向都一样时，才能够使用索引来对结果做排序<br>
+执行计划字段：<br>
+type：表示关联类型或访问类型，如ref range ALL<br>
+possible_keys：显示查询可能使用哪些索引来查找，使用索引优化sql的时候比较重要<br>
+key：显示实际采用哪个索引来优化对该表的访问，判断索引是否失效的时候常用<br>
+rows：估算查到结果集需要扫描读取的数据行数，这个值越少越好<br>
+Extra：<br>
+&ensp;&ensp;Using index：表示使用覆盖索引不回表<br>
+&ensp;&ensp;Using where：表示会在存储引擎检索之后再进行过滤<br>
+&ensp;&ensp;Using temporary ：表示对查询结果排序时会使用一个临时表
+
 
 ### 树结构
 二叉树可能是链表形态，平衡二叉树调整树上的节点平衡左右子树的高度<br>
