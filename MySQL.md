@@ -18,8 +18,9 @@ count(1)会统计值为null的行，count(列名)不会统计此列为null的行
 binlog记录关于一个事务的具体操作内容(如执行的SQL语句)是逻辑日志，redo log记录关于每个页(Page)的更改的物理情况(如执行后的数据结果)<br>
 binlog仅在事务提交前写入，在事务进行的过程中不断有redo ertry被写入到redo log<br>
 binlog是追加写入，redo log是循环写入和擦除<br>
-<img src="https://user-images.githubusercontent.com/46298170/259968220-2e5482ba-d739-4bd8-ae45-c9ef25dbeb06.jpg" width="70%" height="70%"/><br>
+<img src="https://user-images.githubusercontent.com/46298170/260650160-6a5fb1ca-dc60-4dcf-a5b8-ba07537308a4.jpg" width="70%" height="70%"/><br>
 两阶段提交就是让redo log和binlog表示事务的提交状态保持逻辑上的一致
+
 
 ### 树结构
 二叉树可能是链表形态，平衡二叉树调整树上的节点平衡左右子树的高度<br>
