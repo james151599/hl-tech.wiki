@@ -18,7 +18,7 @@ count(1)会统计值为null的行，count(列名)不会统计此列为null的行
 binlog记录关于一个事务的具体操作内容(如执行的SQL语句)是逻辑日志，redo log记录关于每个页(Page)的更改的物理情况(如执行后的数据结果)<br>
 binlog仅在事务提交前写入，在事务进行的过程中不断有redo ertry被写入到redo log<br>
 binlog是追加写入，redo log是循环写入和擦除<br>
-<img src="https://user-images.githubusercontent.com/46298170/260650160-6a5fb1ca-dc60-4dcf-a5b8-ba07537308a4.jpg" width="70%" height="70%"/><br>
+<img src="https://user-images.githubusercontent.com/46298170/260650160-6a5fb1ca-dc60-4dcf-a5b8-ba07537308a4.jpg" width="80%" height="80%"/><br>
 两阶段提交就是让redo log和binlog表示事务的提交状态保持逻辑上的一致
 
 如果索引不能覆盖查询所需列，需要扫描一条记录就回表查询一次，这个读操作是随机IO，通常会比顺序全表扫描还慢<br>
@@ -29,9 +29,9 @@ possible_keys：显示查询可能使用哪些索引来查找，使用索引优�
 key：显示实际采用哪个索引来优化对该表的访问，判断索引是否失效的时候常用<br>
 rows：估算查到结果集需要扫描读取的数据行数，这个值越少越好<br>
 Extra：<br>
-&ensp;&ensp;Using index：表示使用覆盖索引不回表<br>
-&ensp;&ensp;Using where：表示会在存储引擎检索之后再进行过滤<br>
-&ensp;&ensp;Using temporary ：表示对查询结果排序时会使用一个临时表
+&ensp;&ensp;&ensp;&ensp;Using index：表示使用覆盖索引不回表<br>
+&ensp;&ensp;&ensp;&ensp;Using where：表示会在存储引擎检索之后再进行过滤<br>
+&ensp;&ensp;&ensp;&ensp;Using temporary ：表示对查询结果排序时会使用一个临时表
 
 
 ### 树结构
