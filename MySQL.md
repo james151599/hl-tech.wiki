@@ -18,7 +18,7 @@ count(1)会统计值为null的行，count(列名)不会统计此列为null的行
 binlog记录关于一个事务的具体操作内容(如执行的SQL语句)是逻辑日志，redo log记录关于每个页(Page)的更改的物理情况(如执行后的数据结果)<br>
 binlog仅在事务提交前写入，在事务进行的过程中不断有redo ertry被写入到redo log<br>
 binlog是追加写入，redo log是循环写入和擦除<br>
-<img src="https://user-images.githubusercontent.com/46298170/260650160-6a5fb1ca-dc60-4dcf-a5b8-ba07537308a4.jpg" width="80%" height="80%"/><br>
+<img src="https://user-images.githubusercontent.com/46298170/260650160-6a5fb1ca-dc60-4dcf-a5b8-ba07537308a4.jpg" width="75%" height="75%"/><br>
 两阶段提交就是让redo log和binlog表示事务的提交状态保持逻辑上的一致
 
 如果索引不能覆盖查询所需列，需要扫描一条记录就回表查询一次，这个读操作是随机IO，通常会比顺序全表扫描还慢<br>
@@ -32,15 +32,16 @@ Extra：<br>
 &ensp;&ensp;&ensp;&ensp;Using index：表示使用覆盖索引不回表<br>
 &ensp;&ensp;&ensp;&ensp;Using where：表示会在存储引擎检索之后再进行过滤<br>
 &ensp;&ensp;&ensp;&ensp;Using temporary ：表示对查询结果排序时会使用一个临时表<br>
-创建索引注意点：<br>
-1. 索引应该建在查询频繁的字段<br>
-2. 索引的个数应该适量，索引要占用空间<br>
-3. 区分度低的字段不创建索引，如性别<br>
-4. 频繁更新的值不创建索引，维护索引文件需要成本<br>
-5. 组合索引把散列性高(区分度高)的值放在前面，满足最左前缀匹配原则<br>
-6. 经常使用多个条件查询时适合使用组合索引<br>
-7. 过长的字段使用前缀索引，通过截取字段的前面一部分内容建立索引<br>
-8. 不建议用无序的值(例如身份证、UUID )作为主键
+> 创建索引注意点：<br>
+> 索引应该建在查询频繁的字段<br>
+> 索引的个数应该适量，每个索引都对应一颗B+树<br>
+> 区分度低的字段不创建索引，如性别<br>
+> 频繁更新的值不创建索引，会频繁挪动索引列在索引页中的位置<br>
+> 组合索引把散列性高(区分度高)的值放在前面，满足最左前缀匹配原则<br>
+> 经常使用多个条件查询时适合使用组合索引<br>
+> 过长的字段使用前缀索引，通过截取字段的前面一部分内容建立索引<br>
+> 不建议用无序的值(例如身份证、UUID )作为主键
+
 
 ### 树结构
 二叉树可能是链表形态，平衡二叉树调整树上的节点平衡左右子树的高度<br>
@@ -76,13 +77,6 @@ select * from user where luckNum=33
 **最左前缀匹配：先按照左边的key进行排序，左边的key相同时再依次按照右边的key排序。要求查询语句的where条件中包含最左边的索引的值**<br>
 索引跳跃扫描：支持不符合组合索引最左前缀匹配条件下的SQL依然能够使用组合索引
 <img src="https://user-images.githubusercontent.com/46298170/243627847-100a6699-b3c7-4d49-98f6-5b06eb7c4e5c.png" width="70%" height="70%"/>
-
-> 索引建立原则：
-> 单个表索引数量不宜过多，每个索引都对应一颗B+树<br>
-> 经常出现在where后的字段应该建立索引<br>
-> 选择区分度高的字段做索引<br>
-> order by、group by后字段可建立索引，因最左前缀匹配规则<br>
-> 频繁更新的字段不宜建索引，会频繁挪动索引列在索引页中的位置
 
 ### 好用语句
 select name,group_concat(code) from mytable group by name;&nbsp;&nbsp;&nbsp;name相同的code数据拼接到一起用逗号分隔<br>
