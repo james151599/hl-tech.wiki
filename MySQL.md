@@ -15,6 +15,12 @@ count(1)会统计值为null的行，count(列名)不会统计此列为null的行
 <img src="https://user-images.githubusercontent.com/46298170/259968220-2e5482ba-d739-4bd8-ae45-c9ef25dbeb06.jpg" width="85%" height="85%"/><br>
 在mysql中distinct的执行顺序高于order by，distinct产生的虚拟临时表中没有order by的字段再执行order by不起作用，order by的字段必须要在select中
 
+binlog记录关于一个事务的具体操作内容(如执行的SQL语句)是逻辑日志，redo log记录关于每个页(Page)的更改的物理情况(如执行后的数据结果)<br>
+binlog仅在事务提交前写入，在事务进行的过程中不断有redo ertry被写入到redo log<br>
+binlog是追加写入，redo log是循环写入和擦除<br>
+<img src="https://user-images.githubusercontent.com/46298170/259968220-2e5482ba-d739-4bd8-ae45-c9ef25dbeb06.jpg" width="70%" height="70%"/><br>
+两阶段提交就是让redo log和binlog表示事务的提交状态保持逻辑上的一致
+
 ### 树结构
 二叉树可能是链表形态，平衡二叉树调整树上的节点平衡左右子树的高度<br>
 二叉树每个节点只存储一个键值(key)和数据(data)，当数据量太大二叉树的节点将会非常多，高度也会极其高，查找数据时进行多次磁盘IO效率低<br>
