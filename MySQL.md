@@ -85,9 +85,10 @@ select * from user where luckNum=33
 **如果是非唯一索引会顺着链表遍历到多个记录**
 
 最左匹配原则：查询的时候只有匹配了前一个/左边的值之后才能匹配下一个<br>
-例子：创建组合索引(a1,a2,a3)相当于创建了(a1)，(a1, a2)，(a1, a2, a3)<br>
+创建组合索引(a1,a2,a3)相当于创建了(a1)，(a1, a2)，(a1, a2, a3)<br>
 <img src="https://user-images.githubusercontent.com/46298170/260885009-12984f68-6555-4965-afa3-63aa1ad0d46b.jpg" width="70%" height="70%"/><br>
-> name是有序的age是无序的，当name相等的时候age才是有序的<br>
+* name是有序的age是无序的，当name相等的时候age才是有序的
+
 索引跳跃扫描：支持不符合组合索引最左前缀匹配条件下的SQL依然能够使用组合索引<br>
 <img src="https://user-images.githubusercontent.com/46298170/243627847-100a6699-b3c7-4d49-98f6-5b06eb7c4e5c.png" width="70%" height="70%"/>
 
