@@ -29,7 +29,8 @@ rows：估算查到结果集需要扫描读取的数据行数，这个值越少�
 Extra：<br>
 &ensp;&ensp;&ensp;&ensp;Using index：表示使用覆盖索引不回表<br>
 &ensp;&ensp;&ensp;&ensp;Using where：表示会在存储引擎检索之后再进行过滤<br>
-&ensp;&ensp;&ensp;&ensp;Using temporary ：表示对查询结果排序时会使用一个临时表
+&ensp;&ensp;&ensp;&ensp;Using temporary：表示对查询结果排序时会使用一个临时表<br>
+&ensp;&ensp;&ensp;&ensp;Using intersect：表示对多个索引同时检索的结果再求并集
 
 ### 树结构
 二叉树可能是链表形态，平衡二叉树调整树上的节点平衡左右子树的高度<br>
@@ -61,7 +62,7 @@ B+树非叶子节点不存储数据就能存储更多的键值(key)，树就会�
 * 查询条件包含or，可能导致索引失效<br>
 * 如果字段类型是字符串，where时一定用引号括起来，否则会因为隐式类型转换，索引失效<br>
 * like通配符可能导致索引失效<br>
-* 联合索引，查询时的条件列不是联合索引中的第一个列，索引失效<br>
+* 组合索引，查询时的条件列不是组合索引中的第一个列，索引失效<br>
 * 在索引列上使用mysql的内置函数，索引失效<br>
 * 对索引列运算(如 + - * /)，索引失效<br>
 * 索引字段上使用(!= <> not in)时，可能会导致索引失效<br>
