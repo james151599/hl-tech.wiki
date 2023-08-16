@@ -63,8 +63,8 @@ B+树非叶子节点不存储数据就能存储更多的键值(key)，树就会�
 * like通配符可能导致索引失效<br>
 * 联合索引，查询时的条件列不是联合索引中的第一个列，索引失效<br>
 * 在索引列上使用mysql的内置函数，索引失效<br>
-* 对索引列运算(如，+、-、*、/)，索引失效<br>
-* 索引字段上使用(！= 或者 < >，not in)时，可能会导致索引失效<br>
+* 对索引列运算(如 + - * /)，索引失效<br>
+* 索引字段上使用(!= <> not in)时，可能会导致索引失效<br>
 * 索引字段上使用is null，is not null，可能导致索引失效<br>
 * 左连接查询或者右连接查询查询关联的字段编码格式不一样，可能导致索引失效<br>
 * MySQL优化器估计使用全表扫描要比使用索引快，则不使用索引<br>
@@ -81,11 +81,11 @@ select * from user where id>=18 and id <40
 ```sql
 select * from user where luckNum=33
 ```
-<img src="https://user-images.githubusercontent.com/46298170/243626438-d03a4cbf-9666-47c9-ada6-d343c6c8b4e4.jpg" width="75%" height="75%"/>
+<img src="https://user-images.githubusercontent.com/46298170/260882684-a3c0d777-b845-483e-b6e6-bfa5d70cdb6c.jpg" width="75%" height="75%"/>
 
 **如果是非唯一索引会顺着链表遍历到多个记录**<br>
 **最左前缀匹配：先按照左边的key进行排序，左边的key相同时再依次按照右边的key排序。要求查询语句的where条件中包含最左边的索引的值**<br>
-索引跳跃扫描：支持不符合组合索引最左前缀匹配条件下的SQL依然能够使用组合索引
+索引跳跃扫描：支持不符合组合索引最左前缀匹配条件下的SQL依然能够使用组合索引<br>
 <img src="https://user-images.githubusercontent.com/46298170/243627847-100a6699-b3c7-4d49-98f6-5b06eb7c4e5c.png" width="70%" height="70%"/>
 
 ### 好用语句
