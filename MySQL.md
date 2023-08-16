@@ -3,7 +3,9 @@
 2. [树结构](#树结构)
 3. [存储引擎InnoDB](#存储引擎InnoDB)
 4. [索引相关](#索引相关)
-5. [好用语句](#好用语句)
+5. [锁相关](#锁相关)
+6. [事务](#事务)
+7. [好用语句](#好用语句)
 
 ### 基础要点
 UNION ALL不会合并重复的记录行<br>
@@ -93,6 +95,19 @@ select * from user where luckNum=33
 
 索引跳跃扫描：支持不符合组合索引最左前缀匹配条件下的SQL依然能够使用组合索引<br>
 <img src="https://user-images.githubusercontent.com/46298170/243627847-100a6699-b3c7-4d49-98f6-5b06eb7c4e5c.png" width="70%" height="70%"/>
+
+### 锁相关
+按操作划分，可分为DML锁、DDL锁<br>
+按锁的粒度划分，可分为表级锁、行级锁、页级锁(mysql)<br>
+按锁级别划分，可分为共享锁、排他锁<br>
+按加锁方式划分，可分为自动锁、显示锁<br>
+按使用方式划分，可分为乐观锁、悲观锁
+
+共享锁又称读锁，其它事务可再加共享锁读取数据但不能加排他锁修改数据，直到释放掉所有的共享锁<br>
+SELECT ... LOCK IN SHARE MODE; # Mysql会对查询结果中的每行都加共享锁<br>
+排他锁又称写锁，其它事务不能再加任何锁<br>
+SELECT ... FOR UPDATE; # Mysql会对查询结果中的每行都加排他锁<br>
+MySQL InnoDB默认行级锁，行级锁都是基于索引的，如果一条SQL语句用不到索引是不会使用行级锁的，会使用表级锁把整张表锁住
 
 ### 好用语句
 select name,group_concat(code) from mytable group by name;&nbsp;&nbsp;&nbsp;name相同的code数据拼接到一起用逗号分隔<br>
