@@ -23,6 +23,7 @@ binlog是追加写入，redo log是循环写入和擦除<br>
 <img src="https://user-images.githubusercontent.com/46298170/260650160-6a5fb1ca-dc60-4dcf-a5b8-ba07537308a4.jpg" width="75%" height="75%"/><br>
 两阶段提交就是让redo log和binlog表示事务的提交状态保持逻辑上的一致
 
+explain ...&nbsp;&nbsp;&nbsp;查看执行计划<br>
 执行计划字段：<br>
 type：表示关联类型或访问类型，如ref range ALL<br>
 possible_keys：显示查询可能使用哪些索引来查找，使用索引优化sql的时候比较重要<br>
@@ -107,7 +108,8 @@ select * from user where luckNum=33
 SELECT ... LOCK IN SHARE MODE; # Mysql会对查询结果中的每行都加共享锁<br>
 排他锁又称写锁，其它事务不能再加任何锁<br>
 SELECT ... FOR UPDATE; # Mysql会对查询结果中的每行都加排他锁<br>
-MySQL InnoDB默认行级锁，行级锁都是基于索引的，如果一条SQL语句用不到索引是不会使用行级锁的，会使用表级锁把整张表锁住
+MySQL InnoDB默认行级锁，行级锁都是基于索引的，如果一条SQL语句用不到索引是不会使用行级锁的，会使用表级锁把整张表锁住<br>
+意向锁是一个表级锁，判断一次就知道表中是否有数据行被锁定
 
 ### 事务
 事务要满足ACID：原子性，一致性，隔离性，持久性<br>
@@ -131,5 +133,4 @@ update mytable set name=replace(name,'A','B')&nbsp;&nbsp;&nbsp;将name中的字�
 select ... for update&nbsp;&nbsp;&nbsp;锁住一行记录，需注意for update前的id条件必须是表的主键或者唯一索引，不然行锁**可能**会失效变成表锁<br>
 on duplicate key update name='苏三'&nbsp;&nbsp;&nbsp;主键或唯一索引不存在就插入数据，否则更新数据，高并发的场景下可能会死锁<br>
 show create table mytable&nbsp;&nbsp;&nbsp;查看表信息<br>
-explain ...&nbsp;&nbsp;&nbsp;查看执行计划<br>
 show processlist&nbsp;&nbsp;&nbsp;查看当前线程执行情况
