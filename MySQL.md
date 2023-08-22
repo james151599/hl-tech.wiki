@@ -96,9 +96,8 @@ select * from user where luckNum=33
 * name是有序的age是无序的，当name相等的时候age才是有序的
 
 索引跳跃扫描：支持不符合组合索引最左前缀匹配条件下的SQL依然能够使用组合索引<br>
-
-<img src="https://user-images.githubusercontent.com/46298170/243627847-100a6699-b3c7-4d49-98f6-5b06eb7c4e5c.png" width="70%" height="70%"/>
-<img src="https://user-images.githubusercontent.com/46298170/243627847-100a6699-b3c7-4d49-98f6-5b06eb7c4e5c.png" width="70%" height="70%"/>
+<img src="https://user-images.githubusercontent.com/46298170/262269561-8bc81e62-192f-48b7-bc31-fd64e865d83c.jpg" width="60%" height="60%"/>
+<img src="https://user-images.githubusercontent.com/46298170/243627847-100a6699-b3c7-4d49-98f6-5b06eb7c4e5c.png" width="60%" height="60%"/>
 
 ### 锁相关
 按操作划分，可分为DML锁、DDL锁<br>
