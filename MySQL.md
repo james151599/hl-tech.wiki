@@ -15,7 +15,7 @@ DECIMAL和NUMERIC值作为字符串存储确保精度<br>
 left join左边用小表驱动右边大表<br>
 count(1)会统计值为null的行，count(列名)不会统计此列为null的行<br>
 查询语句执行顺序：<br>
-<img src="https://user-images.githubusercontent.com/46298170/259968220-2e5482ba-d739-4bd8-ae45-c9ef25dbeb06.jpg" width="85%" height="85%"/><br>
+<img src="https://user-images.githubusercontent.com/46298170/259968220-2e5482ba-d739-4bd8-ae45-c9ef25dbeb06.jpg" width="85%" height="90%"/><br>
 在mysql中distinct的执行顺序高于order by，distinct产生的虚拟临时表中没有order by的字段再执行order by不起作用，order by的字段必须要在select中
 
 binlog记录关于一个事务的具体操作内容(如执行的SQL语句)是逻辑日志，redo log记录关于每个页(Page)的更改的物理情况(如执行后的数据结果)<br>
@@ -62,7 +62,7 @@ B+树非叶子节点不存储数据就能存储更多的键值(key)，树就会�
 > 组合索引把散列性高(区分度高)的值放在前面，满足最左前缀匹配原则<br>
 > 经常使用多个条件查询时适合使用组合索引<br>
 > 过长的字段使用前缀索引，通过截取字段的前面一部分内容建立索引<br>
-> 多表连接的字段上建立索引提高表连接的效率
+> 多表连接的字段上建立索引提高表连接的效率<br>
 > 不建议用无序的值(例如身份证、UUID )作为主键<br>
 * 查询条件包含or，虽有索引合并还是可能导致索引失效<br>
 * 如果字段类型是字符串，where时一定用引号括起来，否则会因为隐式类型转换，索引失效<br>
