@@ -15,7 +15,7 @@ DECIMAL和NUMERIC值作为字符串存储确保精度<br>
 left join左边用小表驱动右边大表<br>
 count(1)会统计值为null的行，count(列名)不会统计此列为null的行<br>
 查询语句执行顺序：<br>
-<img src="https://user-images.githubusercontent.com/46298170/259968220-2e5482ba-d739-4bd8-ae45-c9ef25dbeb06.jpg" width="85%" height="90%"/><br>
+<img src="https://user-images.githubusercontent.com/46298170/259968220-2e5482ba-d739-4bd8-ae45-c9ef25dbeb06.jpg" width="90%" height="90%"/><br>
 在mysql中distinct的执行顺序高于order by，distinct产生的虚拟临时表中没有order by的字段再执行order by不起作用，order by的字段必须要在select中
 
 binlog记录关于一个事务的具体操作内容(如执行的SQL语句)是逻辑日志，redo log记录关于每个页(Page)的更改的物理情况(如执行后的数据结果)<br>
