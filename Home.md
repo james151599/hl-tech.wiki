@@ -103,17 +103,18 @@ Optional.empty() 返回一个Optional容器对象而不是null<br>
 Optional.ofNullable(T value) 创建一个Optional对象，value为空时返回Optional.empty()<br>
 Optional.of(对象).orElseGet(Supplier<? extends T> other) 取不到值时返回指定的默认值<br>
 Optional.of(对象).ifPresent(Consumer<? super T> consumer) 判断Optional中是否有值，有值则执行consumer<br>
-对Stream的任何修改都不会修改背后的数据源（除引用对象数据），Stream一旦遍历过就会失效就像容器的迭代器那样，想要再次遍历必须重新生成<br>
+对Stream的任何修改都不会修改背后的数据源（除引用对象数据），一旦对Stream执行了终止操作(如收集结果、遍历元素)就会被关闭无法再使用<br>
 parallelStream是并行流，内部以多线程并行执行的方式对流进行操作，流中的数据处理没有顺序要求<br>
 filter：用于过滤出符合条件的元素<br>
 distinct：用于去重<br>
 limit：用于返回前n个元素<br>
 skip：用于扔掉前n个元素<br>
-map：用于对流中的每个元素进行映射处理，然后再形成新的流<br>
+map：用于对流中的每个元素进行映射转换，然后再形成新的流<br>
+flatMap：用于将每个元素映射为一个流并将所有流连接成一个流，多用在解决嵌套集合的情况
 reduce：把一个流缩减成一个值，如对集合求和、求乘积<br>
-sorted：用于排序<br>
-peek：用于 debug 调试流中间结果，不能形成新的流，但能修改引用类型字段的值<br>
-foreach：用于遍历，会中断流操作
+sorted：用于自然顺序排序<br>
+peek：用于debug调试流中间结果，只能修改引用类型字段的值，返回原始流<br>
+forEach：用于遍历，会中断流操作
 
 ### 泛型
 `<?>是无界通配符，即类型不确定，任意类型`<br>
