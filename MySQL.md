@@ -13,7 +13,7 @@ DATETIME和TIMESTAMP的表现格式都是YYYY-MM-DD HH:MM:SS还可以存储秒�
 DECIMAL和NUMERIC值作为字符串存储确保精度<br>
 null值不参与in和not in，是先进行子查询再与外表的数据进行循环遍历，适用里表比外表小的情况<br>
 exists和not exists，是全量数据 是先查外表再与内表的数据进行循环遍历，适用外表比里表小的情况<br>
-<img src="https://user-images.githubusercontent.com/46298170/286454520-1b4c0929-5812-4a5f-bc77-f82635a51891.jpg" width="65%" height="65%"/><br>
+<img src="https://user-images.githubusercontent.com/46298170/286454520-1b4c0929-5812-4a5f-bc77-f82635a51891.jpg" width="75%" height="75%"/><br>
 left join左边用小表驱动右边大表<br>
 count(1)会统计值为null的行，count(列名)不会统计此列为null的行<br>
 查询语句执行顺序：<br>
