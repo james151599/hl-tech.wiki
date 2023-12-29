@@ -115,7 +115,7 @@ reduce：把一个流缩减成一个值，如对集合求和、求乘积<br>
 sorted：用于自然顺序排序<br>
 peek：用于debug调试流中间结果，只能修改引用类型字段的值，返回原始流<br>
 forEach：用于遍历，会中断流操作<br>
-.stream().filter(ci -> !("航空运费".equals(ci.getExpenseItemName()))).map(WaybillDataVO.CostInfo::getAmount).reduce(BigDecimal::add);
+```.stream().filter(ci -> !("航空运费".equals(ci.getExpenseItemName()))).map(WaybillDataVO.CostInfo::getAmount).reduce(BigDecimal::add);```
 
 ### 泛型
 `<?>是无界通配符，即类型不确定，任意类型`<br>
