@@ -137,7 +137,7 @@ MySQL InnoDB默认行级锁，行级锁都是基于索引的，如果一条SQL�
 
 ### 好用语句
 select name,group_concat(distinct code) from mytable group by name HAVING SUM(code = 'aaa') > 0 or SUM(code = 'bbb') > 0;
-name相同的code数据拼接到一起用逗号分隔，条件选择符合aaa或bbb<br>
+&nbsp;&nbsp;&nbsp;name相同的code数据拼接到一起用逗号分隔，条件选择符合aaa或bbb<br>
 select * from mytable order by char_length(name);&nbsp;&nbsp;&nbsp;获取字符的长度<br>
 select locate('苏三',name) from mytable&nbsp;&nbsp;&nbsp;查找某个关键字的位置，类似instr和position<br>
 update mytable set name=replace(name,'A','B')&nbsp;&nbsp;&nbsp;将name中的字符A替换成B<br>
