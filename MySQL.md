@@ -136,8 +136,13 @@ MySQL InnoDB默认行级锁，行级锁都是基于索引的，如果一条SQL�
 事务的隔离级别越高，并发能力也就越低
 
 ### 好用语句
-select name,group_concat(distinct code) from mytable group by name HAVING SUM(code = 'aaa') > 0 or SUM(code = 'bbb') > 0;
-&nbsp;&nbsp;&nbsp;name相同的code数据拼接到一起用逗号分隔，条件选择符合aaa或bbb<br>
+查出指定货物名称的订单：
+```sql
+select order.id,tmp.cn1,tmp.cn2,tmp.cargo_name from order inner join
+(select order_id,group_concat(cargo_name) cargo_name ,sum(case when cargo_name ='李子' then 1 else 0 end) cn1, sum(if(cargo_name ='李子',1,0)) cn2
+from cargo_info group by order_id) tmp on order.id = tmp.order_id
+where tmp.cn1 = 1 or tmp.cn2 = 1
+```
 select * from mytable order by char_length(name);&nbsp;&nbsp;&nbsp;获取字符的长度<br>
 select locate('苏三',name) from mytable&nbsp;&nbsp;&nbsp;查找某个关键字的位置，类似instr和position<br>
 update mytable set name=replace(name,'A','B')&nbsp;&nbsp;&nbsp;将name中的字符A替换成B<br>
