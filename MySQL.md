@@ -138,9 +138,9 @@ MySQL InnoDB默认行级锁，行级锁都是基于索引的，如果一条SQL�
 ### 好用语句
 查出包含指定货物名称的订单：
 ```sql
-select order.id, tmp.cn1, tmp.cn2, tmp.cargo_name, find_in_set('李子', tmp.cargo_name), locate('李子', tmp.cargo_name) from order inner join
+select my_order.id, tmp.cn1, tmp.cn2, tmp.cargo_name, find_in_set('李子', tmp.cargo_name), locate('李子', tmp.cargo_name) from my_order inner join
 (select order_id, group_concat(cargo_name) cargo_name, sum(case when cargo_name ='李子' then 1 else 0 end) cn1, sum(if(cargo_name ='李子',1,0)) cn2
-from fht_cargo_inorderrmation group by order_id) tmp on order.id = tmp.order_id
+from my_cargo group by order_id) tmp on my_order.id = tmp.order_id
 where tmp.cn1 > 0 or tmp.cn2 > 0 or find_in_set('李子', tmp.cargo_name) > 0 or locate('李子', tmp.cargo_name) > 0 or tmp.cargo_name like '%李子%'
 ```
 select * from mytable order by char_length(name);&nbsp;&nbsp;&nbsp;获取字符的长度<br>
