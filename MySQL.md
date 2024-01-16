@@ -143,6 +143,14 @@ select my_order.id, tmp.cn1, tmp.cn2, tmp.cargo_name, find_in_set('李子', tmp.
 from my_cargo group by order_id) tmp on my_order.id = tmp.order_id
 where tmp.cn1 > 0 or tmp.cn2 > 0 or find_in_set('李子', tmp.cargo_name) > 0 or locate('李子', tmp.cargo_name) > 0 or tmp.cargo_name like '%李子%'
 ```
+You can't specify target table 'order_association_table' for update in FROM clause<br>
+不能更新和查询同一张表
+```sql
+update order_association_table set waybill_number = '123456',batch_no = (select tmp.val + 1 from
+(select max(batch_no) val from order_association_table where waybill_number = '123456' and deleted = 0) tmp)
+where id = 777 and not exists(select tmp2.id from (select id from order_association_table
+where id = 777 and waybill_number = '123456' and deleted = 0) tmp2)
+```
 select * from mytable order by char_length(name);&nbsp;&nbsp;&nbsp;获取字符的长度<br>
 select locate('苏三',name) from mytable&nbsp;&nbsp;&nbsp;查找某个关键字的位置，类似instr和position<br>
 update mytable set name=replace(name,'A','B')&nbsp;&nbsp;&nbsp;将name中的字符A替换成B<br>
