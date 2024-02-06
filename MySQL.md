@@ -136,6 +136,11 @@ MySQL InnoDB默认行级锁，行级锁都是基于索引的，如果一条SQL�
 事务的隔离级别越高，并发能力也就越低
 
 ### 好用语句
+按倒序组合三字码：
+```sql
+select group_concat(airport_three_code order by flight_sequence desc SEPARATOR '-') from
+        shipping_information where order_id = 123456
+```
 查出包含指定货物名称的订单：
 ```sql
 select my_order.id, tmp.cn1, tmp.cn2, tmp.cargo_name, find_in_set('李子', tmp.cargo_name), locate('李子', tmp.cargo_name) from my_order inner join
