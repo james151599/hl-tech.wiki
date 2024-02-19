@@ -13,19 +13,19 @@ DATETIME和TIMESTAMP的表现格式都是YYYY-MM-DD HH:MM:SS还可以存储秒�
 DECIMAL和NUMERIC值作为字符串存储确保精度<br>
 null值不参与in和not in，是先进行子查询再与外表的数据进行循环遍历，适用里表比外表小的情况<br>
 exists和not exists，是全量数据 是先查外表再与内表的数据进行循环遍历，适用外表比里表小的情况<br>
-<img src="https://user-images.githubusercontent.com/46298170/286454520-1b4c0929-5812-4a5f-bc77-f82635a51891.jpg" width="75%" height="75%"/><br>
+<img src="https://user-images.githubusercontent.com/46298170/286454520-1b4c0929-5812-4a5f-bc77-f82635a51891.jpg" width="75%" height="75%"/>
 left join左边用小表驱动右边大表<br>
 count(1)会统计值为null的行，count(列名)不会统计此列为null的行<br>
 在前端数据浏览翻页，或者大数据分批导出等场景下，是可以将上一页的最大值当成参数作为查询条件的<br>
 ![image](https://github.com/james151599/hl-tech/assets/46298170/795a3ecd-1f22-4b34-8e79-6fb2aad80c18)
 查询语句执行顺序：<br>
-<img src="https://user-images.githubusercontent.com/46298170/259968220-2e5482ba-d739-4bd8-ae45-c9ef25dbeb06.jpg" width="90%" height="90%"/><br>
+<img src="https://user-images.githubusercontent.com/46298170/259968220-2e5482ba-d739-4bd8-ae45-c9ef25dbeb06.jpg" width="90%" height="90%"/>
 在mysql中distinct的执行顺序高于order by，distinct产生的虚拟临时表中没有order by的字段再执行order by不起作用，order by的字段必须要在select中
 
 binlog记录关于一个事务的具体操作内容(如执行的SQL语句)是逻辑日志，redo log记录关于每个页(Page)的更改的物理情况(如执行后的数据结果)<br>
 binlog仅在事务提交前写入，在事务进行的过程中不断有redo ertry被写入到redo log<br>
 binlog是追加写入，redo log是循环写入和擦除<br>
-<img src="https://user-images.githubusercontent.com/46298170/260650160-6a5fb1ca-dc60-4dcf-a5b8-ba07537308a4.jpg" width="75%" height="75%"/><br>
+<img src="https://user-images.githubusercontent.com/46298170/260650160-6a5fb1ca-dc60-4dcf-a5b8-ba07537308a4.jpg" width="75%" height="75%"/>
 两阶段提交就是让redo log和binlog表示事务的提交状态保持逻辑上的一致
 
 explain ...&nbsp;&nbsp;&nbsp;查看执行计划<br>
@@ -87,16 +87,16 @@ B+树非叶子节点不存储数据就能存储更多的键值(key)，树就会�
 ```sql
 select * from user where id>=18 and id <40
 ```
-<img src="https://user-images.githubusercontent.com/46298170/243626402-208d9cdc-58f8-4686-bf03-7820310253c7.jpg" width="75%" height="75%"/><br>
+<img src="https://user-images.githubusercontent.com/46298170/243626402-208d9cdc-58f8-4686-bf03-7820310253c7.jpg" width="75%" height="75%"/>
 ```sql
 select * from user where luckNum=33
 ```
-<img src="https://user-images.githubusercontent.com/46298170/260882684-a3c0d777-b845-483e-b6e6-bfa5d70cdb6c.jpg" width="75%" height="75%"/><br>
+<img src="https://user-images.githubusercontent.com/46298170/260882684-a3c0d777-b845-483e-b6e6-bfa5d70cdb6c.jpg" width="75%" height="75%"/>
 **如果是非唯一索引会顺着链表遍历到多个记录**
 
 最左匹配原则：查询的时候只有匹配了前一个/左边的值之后才能匹配下一个<br>
 创建组合索引(a1,a2,a3)相当于创建了(a1)，(a1, a2)，(a1, a2, a3)<br>
-<img src="https://user-images.githubusercontent.com/46298170/260885009-12984f68-6555-4965-afa3-63aa1ad0d46b.jpg" width="70%" height="70%"/><br>
+<img src="https://user-images.githubusercontent.com/46298170/260885009-12984f68-6555-4965-afa3-63aa1ad0d46b.jpg" width="70%" height="70%"/>
 * name是有序的age是无序的，当name相等的时候age才是有序的
 
 索引跳跃扫描：支持不符合组合索引最左前缀匹配条件下的SQL依然能够使用组合索引<br>
