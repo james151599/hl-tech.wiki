@@ -15,6 +15,9 @@ null值不参与in和not in，是先进行子查询再与外表的数据进行�
 exists和not exists，是全量数据 是先查外表再与内表的数据进行循环遍历，适用外表比里表小的情况<br>
 <img src="https://user-images.githubusercontent.com/46298170/286454520-1b4c0929-5812-4a5f-bc77-f82635a51891.jpg" width="75%" height="75%"/><br>
 left join左边用小表驱动右边大表<br>
+对于更新或删除需要手工重写成JOIN<br>
+![image](https://github.com/james151599/hl-tech/assets/46298170/3af91d12-68e3-4251-a9f1-2cec7a392f15)<br>
+提前where缩小范围后再连表查询<br>
 count(1)会统计值为null的行，count(列名)不会统计此列为null的行<br>
 在前端数据浏览翻页，或者大数据分批导出等场景下，是可以将上一页的最大值当成参数作为查询条件的<br>
 ![image](https://github.com/james151599/hl-tech/assets/46298170/795a3ecd-1f22-4b34-8e79-6fb2aad80c18)<br>
