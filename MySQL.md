@@ -17,6 +17,7 @@ exists和not exists，是全量数据 是先查外表再与内表的数据进行
 left join左边用小表驱动右边大表<br>
 count(1)会统计值为null的行，count(列名)不会统计此列为null的行<br>
 在前端数据浏览翻页，或者大数据分批导出等场景下，是可以将上一页的最大值当成参数作为查询条件的<br>
+![image](https://github.com/james151599/hl-tech/assets/46298170/795a3ecd-1f22-4b34-8e79-6fb2aad80c18)
 查询语句执行顺序：<br>
 <img src="https://user-images.githubusercontent.com/46298170/259968220-2e5482ba-d739-4bd8-ae45-c9ef25dbeb06.jpg" width="90%" height="90%"/><br>
 在mysql中distinct的执行顺序高于order by，distinct产生的虚拟临时表中没有order by的字段再执行order by不起作用，order by的字段必须要在select中
