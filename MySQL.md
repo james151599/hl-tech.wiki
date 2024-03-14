@@ -16,7 +16,7 @@ exists和not exists，是全量数据 是先查外表再与内表的数据进行
 <img src="https://user-images.githubusercontent.com/46298170/286454520-1b4c0929-5812-4a5f-bc77-f82635a51891.jpg" width="75%" height="75%"/><br>
 left join左边用小表驱动右边大表<br>
 left join on后面用and和where的区别
-![image](https://github.com/james151599/hl-tech/assets/46298170/0300ae6d-b493-4912-a844-ccee4e378b4a)<br>
+![image](https://github.com/james151599/hl-tech/assets/46298170/7923cf65-b060-4cbe-a8c7-6e01926405f2)<br>
 对于更新或删除需要手工重写成JOIN<br>
 ![image](https://github.com/james151599/hl-tech/assets/46298170/3af91d12-68e3-4251-a9f1-2cec7a392f15)<br>
 提前where缩小范围后再连表查询<br>
