@@ -155,13 +155,26 @@ select my_order.id, tmp.cn1, tmp.cn2, tmp.cargo_name, find_in_set('李子', tmp.
 from my_cargo group by order_id) tmp on my_order.id = tmp.order_id
 where tmp.cn1 > 0 or tmp.cn2 > 0 or find_in_set('李子', tmp.cargo_name) > 0 or locate('李子', tmp.cargo_name) > 0 or tmp.cargo_name like '%李子%'
 ```
+查询一个表更新另一个表：
+```sql
+update order_additional_information oai inner join
+(select sum(if(ticket_type = 2, cit.amount, 0)) airline, sum(if(ticket_type = 1, cit.amount, 0)) airport, order_id from cost_information_ticket cit group by order_id) tmp
+on oai.order_id = tmp.order_id set airline_tickets_total_amount = tmp.airline, airport_tickets_total_amount = tmp.airport
+where airline_tickets_total_amount != airline or airport_tickets_total_amount != airport
+```
 You can't specify target table 'order_association_table' for update in FROM clause<br>
-不能更新和查询同一张表
+不能更新和查询同一张表：
 ```sql
 update order_association_table set waybill_number = '123456',batch_no = (select tmp.val + 1 from
 (select max(batch_no) val from order_association_table where waybill_number = '123456' and deleted = 0) tmp)
 where id = 777 and not exists(select tmp2.id from (select id from order_association_table
 where id = 777 and waybill_number = '123456' and deleted = 0) tmp2)
+```
+查询重复数据：
+```sql
+select distinct t1.* from order_association t1, order_association t2
+where t1.id != t2.id and
+t1.order_id = t2.order_id and t1.order_no =t2.order_no and t1.airline_waybill_number = t2.airline_waybill_number and t1.airport_waybill_number = t2.airport_waybill_number
 ```
 select * from mytable order by char_length(name);&nbsp;&nbsp;&nbsp;获取字符的长度<br>
 select locate('苏三',name) from mytable&nbsp;&nbsp;&nbsp;查找某个关键字的位置，类似instr和position<br>
