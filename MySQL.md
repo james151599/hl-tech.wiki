@@ -144,6 +144,14 @@ MySQL InnoDB默认行级锁，行级锁都是基于索引的，如果一条SQL�
 
 在默认的事务隔离级别下：insert into table1 select ... table2表示直接锁table1表，table2表是逐条加锁，where后面的条件要做索引避免全表扫描
 select...for update加锁的情况：
+主键字段：加行锁<br>
+唯一索引字段：加行锁<br>
+普通索引字段：加间隙锁<br>
+主键范围：加多个行锁<br>
+唯一索引范围，加多个行锁<br>
+普通字段：加间隙锁，看着像表锁<br>
+查询空数据：加间隙锁<br>
+间隙锁的锁定范围是大于等于条件字段：select * from user where age=22 for update;【22~∞】
 
 ### 好用语句
 按倒序组合三字码：
