@@ -12,7 +12,7 @@ UNION ALL不会合并重复的记录行<br>
 DATETIME和TIMESTAMP的表现格式都是YYYY-MM-DD HH:MM:SS还可以存储秒后6位小数秒，DATETIME的日期范围更大且存储时间与时区无关<br>
 DECIMAL和NUMERIC值作为字符串存储确保精度<br>
 null值不参与in和not in，是先进行子查询再与外表的数据进行循环遍历，适用里表比外表小的情况(大表驱动小表)<br>
-exists和not exists，是全量数据 是先查外表再与内表的数据进行循环遍历，适用外表比里表小的情况(小表驱动大表)<br>
+exists和not exists，是先查外表再与内表的数据进行循环遍历，适用外表比里表小的情况(小表驱动大表)<br>
 <img src="https://user-images.githubusercontent.com/46298170/286454520-1b4c0929-5812-4a5f-bc77-f82635a51891.jpg" width="75%" height="75%"/><br>
 left join左边用小表驱动右边大表<br>
 left join on后面用and和where的区别
