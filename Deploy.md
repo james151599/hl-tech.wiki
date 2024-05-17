@@ -92,6 +92,39 @@ https://github.com/winsw/winsw/releases<br>
 &ensp;&ensp;&ensp;&ensp;`</plugins>`<br>
 &ensp;&ensp;`</build>`<br>
 
+瘦身jar包<br>
+1. 正常编译出jar包，解压出lib文件夹<br>
+2. 编译出不带lib文件夹的jar包<br>
+```xml
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.springframework.boot</groupId> 
+            <artifactId>spring-boot-maven-plugin</artifactId>
+            <configuration>
+                <mainClass>com.johnnian.App</mainClass>
+                <layout>ZIP</layout>
+                <includes> 
+                    <include>
+                        <groupId>nothing</groupId>
+                        <artifactId>nothing</artifactId>
+                    </include>  
+                </includes>
+            </configuration>
+            <executions>
+                <execution>
+                    <goals>
+                        <goal>repackage</goal>
+                    </goals>
+                </execution>
+            </executions>
+        </plugin>
+     <plugins>
+<build>
+```
+3. 解压出来的lib文件夹和步骤2编译的jar包放在同一个目录, 运行下面命令：<br>
+java -Dloader.path=/path/lib -jar /path/sample-0.0.1-SNAPSHOT.jar
+
 ### linux命令
 条件杀进程<br>
 ps -ef|grep ffmpeg|awk '{print $2}'|xargs kill -9
