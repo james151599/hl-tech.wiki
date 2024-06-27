@@ -155,6 +155,7 @@ select...for update加锁的情况：
 
 ### 好用语句
 ![9A491B77-95DB-433d-A6F8-DD4C15D792A4](https://github.com/james151599/hl-tech/assets/46298170/e16d87b5-96f2-4464-a93f-76a1bf8d30e8)
+按两列内容取交集：
 ```sql
 select bill_sign_id,count(id) from bus_sign where airport_code='YBP' and invalid=1
 and ((item_name= '服务理由' and item_value in ('机组用车', '旅客用车')) or (item_name= '服务车型' and item_value in ('商务车')))
