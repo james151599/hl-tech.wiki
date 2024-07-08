@@ -194,6 +194,10 @@ select distinct t1.* from order_association t1, order_association t2
 where t1.id != t2.id and
 t1.order_id = t2.order_id and t1.order_no =t2.order_no and t1.airline_waybill_number = t2.airline_waybill_number and t1.airport_waybill_number = t2.airport_waybill_number
 ```
+把查询条件转移到索引树减少回表次数：
+```sql
+select * from test_table where id >= (select t.id from test_table t where t.created_time > '2024-07-08 17:08:20" limit 10000000, 1) limit 10
+```
 select SUBSTRING('479-4701058', 5, length('479-4701058') - 5),LENGTH('479-4701058') from dual;&nbsp;&nbsp;&nbsp;获取字符的长度<br>
 select LOCATE('苏三',name) from mytable&nbsp;&nbsp;&nbsp;查找某个关键字的位置，类似instr和position<br>
 update mytable set name=REPLACE(name,'A','B')&nbsp;&nbsp;&nbsp;将name中的字符A替换成B<br>
