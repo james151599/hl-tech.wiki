@@ -196,7 +196,7 @@ t1.order_id = t2.order_id and t1.order_no =t2.order_no and t1.airline_waybill_nu
 ```
 把查询条件转移到索引树减少回表次数：
 ```sql
-select * from test_table where id >= (select t.id from test_table t where t.created_time > '2024-07-08 17:08:20" limit 10000000, 1) limit 10;
+select * from test_table where id >= (select t.id from test_table t where t.created_time > '2024-07-08 17:08:20" limit 10000000, 1) limit 10
 select * from test_table t1 inner join (select t.id from test_table t where t.created_time > "2024-07-08 17:17:20" limit 10000000, 10) t2 on t1.id = t2.id
 ```
 select SUBSTRING('479-4701058', 5, length('479-4701058') - 5),LENGTH('479-4701058') from dual;&nbsp;&nbsp;&nbsp;获取字符的长度<br>
