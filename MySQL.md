@@ -199,6 +199,9 @@ t1.order_id = t2.order_id and t1.order_no =t2.order_no and t1.airline_waybill_nu
 select * from test_table where id >= (select t.id from test_table t where t.created_time > '2024-07-08 17:08:20' limit 10000000, 1) limit 10
 select * from test_table t1 inner join (select t.id from test_table t where t.created_time > '2024-07-08 17:17:20' limit 10000000, 10) t2 on t1.id = t2.id
 ```
+取差集
+![image](https://github.com/user-attachments/assets/d06dc30c-05a6-44ad-9e71-256de6ea8eca)
+
 select SUBSTRING('479-4701058', 5, length('479-4701058') - 5),LENGTH('479-4701058') from dual;&nbsp;&nbsp;&nbsp;获取字符的长度<br>
 select LOCATE('苏三',name) from mytable&nbsp;&nbsp;&nbsp;查找某个关键字的位置，类似instr和position<br>
 update mytable set name=REPLACE(name,'A','B')&nbsp;&nbsp;&nbsp;将name中的字符A替换成B<br>
