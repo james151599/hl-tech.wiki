@@ -6,6 +6,7 @@
 5. [锁相关](#锁相关)
 6. [事务](#事务)
 7. [好用语句](#好用语句)
+8. [脚本语句](#脚本语句)
 
 ### 基础要点
 UNION ALL不会合并重复的记录行<br>
@@ -209,3 +210,43 @@ select ... for update&nbsp;&nbsp;&nbsp;锁住一行记录，需注意for update�
 on duplicate key update name='苏三'&nbsp;&nbsp;&nbsp;主键或唯一索引不存在就插入数据，否则更新数据，高并发的场景下可能会死锁<br>
 show create table mytable&nbsp;&nbsp;&nbsp;查看表信息<br>
 show processlist&nbsp;&nbsp;&nbsp;查看当前线程执行情况
+
+### 脚本语句
+```sql
+CREATE PROCEDURE InsertOutLog()
+BEGIN
+
+  DECLARE done INT DEFAULT FALSE;
+  DECLARE rowId BIGINT;
+  DECLARE waybillSn VARCHAR(32);
+  DECLARE orderId BIGINT;
+  DECLARE orderSn VARCHAR(32);
+  DECLARE cargoQuantity INT;
+  DECLARE cargoWeight DECIMAL(13,2);
+  DECLARE cargoVolume DECIMAL(13,2);
+
+  DECLARE cur CURSOR FOR select waybill_sn, order_id, order_sn, cargo_quantity, cargo_weight, cargo_volume from warehouse_goods_info where waybill_sn not in ('123-10595922','456-61319392');
+  DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+
+  SELECT IFNULL(MAX(id),1) + 1 INTO rowId FROM warehouse_records;
+
+  OPEN cur;
+
+  read_loop: LOOP
+		FETCH cur INTO waybillSn, orderId, orderSn, cargoQuantity, cargoWeight, cargoVolume;
+
+		IF done THEN
+				LEAVE read_loop;
+		END IF;
+
+  insert into warehouse_records(id, waybill_sn, order_id, order_sn, cargo_quantity, cargo_weight, cargo_volume, created_by, created_time, updated_by, updated_time) 
+  values(rowId, waybillSn, orderId, orderSn, cargoQuantity, cargoWeight, cargoVolume, 'admin', now(), 'admin', now());
+
+  set rowId = rowId + 1;
+
+  END LOOP;
+
+  CLOSE cur;
+
+END
+```
