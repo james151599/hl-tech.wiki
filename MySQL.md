@@ -194,6 +194,8 @@ where id = 777 and waybill_number = '123456' and deleted = 0) tmp2)
 select distinct t1.* from order_association t1, order_association t2
 where t1.id != t2.id and
 t1.order_id = t2.order_id and t1.order_no =t2.order_no and t1.airline_waybill_number = t2.airline_waybill_number and t1.airport_waybill_number = t2.airport_waybill_number
+
+select type_name, count(id) from goods_type group by type_name having count(id) > 1
 ```
 把查询条件转移到索引树减少回表次数：
 ```sql
