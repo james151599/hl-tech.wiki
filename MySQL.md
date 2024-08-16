@@ -179,7 +179,7 @@ where tmp.cn1 > 0 or tmp.cn2 > 0 or find_in_set('李子', tmp.cargo_name) > 0 or
 update order_additional_information oai inner join
 (select sum(if(ticket_type = 2, cit.amount, 0)) airline, sum(if(ticket_type = 1, cit.amount, 0)) airport, order_id from cost_information_ticket cit group by order_id) tmp
 on oai.order_id = tmp.order_id set airline_tickets_total_amount = tmp.airline, airport_tickets_total_amount = tmp.airport
-where airline_tickets_total_amount != airline or airport_tickets_total_amount != airport
+where oai.airline_tickets_total_amount != tmp.airline or oai.airport_tickets_total_amount !=  tmp.airport
 ```
 You can't specify target table 'order_association_table' for update in FROM clause<br>
 不能更新和查询同一张表：
