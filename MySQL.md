@@ -169,7 +169,7 @@ select group_concat(airport_three_code order by flight_sequence desc SEPARATOR '
 ```
 查出一列不包含另一列内容：
 ```sql
-select * from shipping_information where flight_number not like concat('%',two_code,'%')
+select concat(two_code, substring(flight_number, length(flight_number) - 3, 4)) from shipping_information where flight_number not like concat('%',two_code,'%')
 ```
 查出包含指定货物名称的订单：
 ```sql
