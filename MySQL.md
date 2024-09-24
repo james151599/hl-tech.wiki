@@ -167,6 +167,10 @@ group by bill_sign_id having count(id)>=2
 select group_concat(airport_three_code order by flight_sequence desc SEPARATOR '-') from
         shipping_information where order_id = 123456
 ```
+查出一列不包含另一列内容：
+```sql
+select * from shipping_information where flight_number not like concat('%',two_code,'%')
+```
 查出包含指定货物名称的订单：
 ```sql
 select my_order.id, tmp.cn1, tmp.cn2, tmp.cargo_name, find_in_set('李子', tmp.cargo_name), locate('李子', tmp.cargo_name) from my_order inner join
