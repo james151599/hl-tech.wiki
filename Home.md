@@ -23,6 +23,19 @@
 数值在 -128 至 127 之间时会直接使用缓存中的对象，整型包装类对象之间比较用Objects.equals<br>
 自动装箱都是通过包装类的valueOf()方法实现，自动拆箱都是通过包装类对象的xxxValue()实现<br>
 BigDecimal比较大小用compareTo，使用BigDecimal.valueOf(val)，divide设置精确的小数点divide(xxxxx,2)<br>
+```java
+NumberFormat currency = NumberFormat.getCurrencyInstance();
+NumberFormat percent = NumberFormat.getPercentInstance();
+percent.setMaximumFractionDigits(3);
+
+BigDecimal loanAmount = new BigDecimal(Double.toString(15000.48D));
+BigDecimal interestRate = new BigDecimal("0.008");
+BigDecimal interest = loanAmount.multiply(interestRate);
+
+System.out.println("贷款金额:\t" + currency.format(loanAmount));
+System.out.println("利率:\t" + percent.format(interestRate));
+System.out.println("利息:\t" + currency.format(interest));
+```
 &&比||优先级高<br>
 finally不能修改try保存的变量的值和引用，但能改变引用对象的属性值<br>
 switch支持基本数值，包装数值，枚举，字符串<br>
