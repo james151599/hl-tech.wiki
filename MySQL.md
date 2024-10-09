@@ -7,6 +7,7 @@
 6. [事务](#事务)
 7. [好用语句](#好用语句)
 8. [脚本语句](#脚本语句)
+9. [配置项](#配置项)
 
 ### 基础要点
 UNION ALL不会合并重复的记录行<br>
@@ -255,4 +256,10 @@ BEGIN
   CLOSE cur;
 
 END
+```
+### 配置项
+```sql
+-- 临时修改全局模式去掉ONLY_FULL_GROUP_BY
+SELECT @@GLOBAL.sql_mode;
+SET GLOBAL sql_mode = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
 ```
