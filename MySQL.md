@@ -175,7 +175,7 @@ select concat(two_code, substring(flight_number, length(flight_number) - 3, 4)) 
 查出包含指定货物名称的订单：
 ```sql
 select my_order.id, tmp.cn1, tmp.cn2, tmp.cargo_name, find_in_set('李子', tmp.cargo_name), locate('李子', tmp.cargo_name) from my_order inner join
-(select order_id, group_concat(cargo_name) cargo_name, sum(case when cargo_name ='李子' then 1 else 0 end) cn1, sum(if(cargo_name ='李子',1,0)) cn2
+(select order_id, group_concat(distinct cargo_name) cargo_name, sum(case when cargo_name ='李子' then 1 else 0 end) cn1, sum(if(cargo_name ='李子',1,0)) cn2
 from my_cargo group by order_id) tmp on my_order.id = tmp.order_id
 where tmp.cn1 > 0 or tmp.cn2 > 0 or find_in_set('李子', tmp.cargo_name) > 0 or locate('李子', tmp.cargo_name) > 0 or tmp.cargo_name like '%李子%'
 ```
