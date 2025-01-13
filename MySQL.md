@@ -127,7 +127,7 @@ select * from t_user where name like '张%' and age=10;
 共享锁又称读锁，其它事务可再加共享锁读取数据但不能加排他锁修改数据，直到释放掉所有的共享锁<br>
 SELECT ... LOCK IN SHARE MODE; # Mysql会对查询结果中的每行都加共享锁<br>
 排他锁又称写锁，其它事务不能再加任何锁<br>
-SELECT ... FOR UPDATE; # Mysql会对查询结果中的每行都加排他锁<br>
+SELECT ... FOR UPDATE; # 没用索引/主键就是表锁，否则就是行锁<br>
 MySQL InnoDB默认行级锁，行级锁都是基于索引的，如果一条SQL语句用不到索引是不会使用行级锁的，会使用表级锁把整张表锁住<br>
 意向锁是一个表级锁，判断一次就知道表中是否有数据行被锁定
 
