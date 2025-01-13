@@ -265,3 +265,13 @@ SET GLOBAL sql_mode = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FO
 -- 临时修改用户的密码和加密方式
 ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY 'pwd123';
 ```
+### 调优总结
+1. 列类型尽量定义成数值类型，且长度尽可能短，如主键和外键，类型字段等等
+2. 建立单列索引
+3. 根据需要建立多列联合索引(当单个列的区分度较低)
+4. 根据业务场景建立覆盖索引(只查询业务需要的字段并被索引覆盖)
+5. 多表连接的字段上需要建立索引提高表连接的效率
+6. where条件字段上需要建立索引
+7. 排序字段上需要建立索引
+8. 分组字段上需要建立索引
+9. Where条件上不要使用运算函数，以免索引失效
