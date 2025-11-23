@@ -41,8 +41,8 @@ if (isLocked) { // 二判
 ```
 
 ### ThreadLocal
-ThreadLocalMap是ThreadLocal的静态内部类
-Thread定义的成员变量ThreadLocal.ThreadLocalMap threadLocals;
+ThreadLocalMap是ThreadLocal的静态内部类<br>
+Thread定义的成员变量ThreadLocal.ThreadLocalMap threadLocals;<br>
 ThreadLocal 对象使用 static final 修饰，在同一个线程内的所有本类的对象都可以操控这个变量<br>
 ThreadLocal使用场景：<br>
 1. 每个线程需要一个独享的对象，通常是工具类，比如典型的SimpleDateFormat和Random等。通常多线程之间需要拥有同一个对象的副本，那么通常就采用initialValue()方法进行初始化<br>
